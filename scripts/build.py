@@ -488,18 +488,30 @@ def build_workbook(controls: list[dict], rules: list[dict]) -> None:
 
 
 def write_deterministic_xlsx(workbook: Workbook, path: Path) -> None:
-    """Save the workbook with fixed zip timestamps so rebuilds are byte-identical."""
+    """Save the workbook with fixed zip timestamps so rebuilds are byte-identical.
+
+    openpyxl rewrites dcterms:modified to the wall-clock save time even when
+    workbook.properties.modified is set, so pin that field after save.
+    """
     buffer = BytesIO()
     workbook.save(buffer)
     buffer.seek(0)
+    fixed_modified = BUILD_TIMESTAMP.strftime("%Y-%m-%dT%H:%M:%SZ")
     with zipfile.ZipFile(buffer) as source, zipfile.ZipFile(
         path, "w", zipfile.ZIP_DEFLATED
     ) as target:
         for item in source.infolist():
+            data = source.read(item.filename)
+            if item.filename == "docProps/core.xml":
+                data = re.sub(
+                    rb"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)",
+                    rb"\1" + fixed_modified.encode("ascii") + rb"\2",
+                    data,
+                )
             info = zipfile.ZipInfo(item.filename, date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = item.external_attr
-            target.writestr(info, source.read(item.filename))
+            target.writestr(info, data)
     print(f"wrote {path.relative_to(REPO_ROOT)}")
 
 
