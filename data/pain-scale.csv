@@ -1,0 +1,7 @@
+Rating,Potential agency impact
+N0,Extremely unlikely to affect agencies
+N1,Minimal customer effects on one or more agencies
+N2,Narrow customer effects on one or more agencies
+N3,Disruptive effect on one agency
+N4,"Debilitating effect on one agency, or disruptive effect on more than one"
+N5,Debilitating effect on more than one agency

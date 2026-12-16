@@ -1,0 +1,429 @@
+[
+  {
+    "rule_id": "VDR-CSO-DET",
+    "rule": "Vulnerability detection",
+    "obligation": "MUST",
+    "what_it_requires": "Persistently and promptly detect vulnerabilities in the offering through scanning, testing, threat intelligence, and other methods.",
+    "timeframe": "Persistent",
+    "unified_controls": [
+      "VUL-01",
+      "AST-01",
+      "TPR-03"
+    ]
+  },
+  {
+    "rule_id": "VDR-CSO-RES",
+    "rule": "Vulnerability response",
+    "obligation": "MUST",
+    "what_it_requires": "Track, evaluate, mitigate, remediate, and report every detected vulnerability.",
+    "timeframe": "Persistent",
+    "unified_controls": [
+      "VUL-02",
+      "VUL-06"
+    ]
+  },
+  {
+    "rule_id": "VDR-CSO-FAV",
+    "rule": "Failures are vulnerabilities",
+    "obligation": "MUST",
+    "what_it_requires": "Treat problems or failures in the detection and response process as vulnerabilities.",
+    "timeframe": "Persistent",
+    "unified_controls": [
+      "VUL-08"
+    ]
+  },
+  {
+    "rule_id": "VDR-CSO-DFR",
+    "rule": "Design for resilience",
+    "obligation": "SHOULD (not Class A)",
+    "what_it_requires": "Make design choices that reduce vulnerability risk and make detection simpler.",
+    "timeframe": "Ongoing",
+    "unified_controls": [
+      "CFG-03",
+      "NET-01",
+      "SDL-01"
+    ]
+  },
+  {
+    "rule_id": "VDR-CSO-ADT",
+    "rule": "Automate detection",
+    "obligation": "SHOULD (not Class A)",
+    "what_it_requires": "Use automated services to improve detection and response.",
+    "timeframe": "Ongoing",
+    "unified_controls": [
+      "VUL-01"
+    ]
+  },
+  {
+    "rule_id": "VDR-CSO-DAC",
+    "rule": "Detect after changes",
+    "obligation": "SHOULD (not Class A)",
+    "what_it_requires": "Automatically scan representative samples of new or significantly changed resources.",
+    "timeframe": "On change",
+    "unified_controls": [
+      "CFG-02",
+      "SDL-02"
+    ]
+  },
+  {
+    "rule_id": "VDR-CSO-MSP",
+    "rule": "Maintain security",
+    "obligation": "SHOULD NOT",
+    "what_it_requires": "Do not weaken security to make scanning or assessment easier.",
+    "timeframe": "Ongoing",
+    "unified_controls": [
+      "VUL-08",
+      "CFG-01"
+    ]
+  },
+  {
+    "rule_id": "VDR-CSO-AKE",
+    "rule": "Avoid KEVs",
+    "obligation": "SHOULD NOT",
+    "what_it_requires": "Do not deploy or activate new machine-based resources that carry Known Exploited Vulnerabilities.",
+    "timeframe": "At deploy",
+    "unified_controls": [
+      "VUL-07"
+    ]
+  },
+  {
+    "rule_id": "VDR-CSO-SIR",
+    "rule": "Sampling",
+    "obligation": "MAY",
+    "what_it_requires": "Sample effectively identical resources, unless sampling would make detection less effective.",
+    "timeframe": "Ongoing",
+    "unified_controls": [
+      "VUL-01"
+    ]
+  },
+  {
+    "rule_id": "VDR-TFR-NMV",
+    "rule": "Non-machine verification and validation",
+    "obligation": "MUST (Class A SHOULD)",
+    "what_it_requires": "Verify and validate non-machine resources.",
+    "timeframe": "Every 3 months",
+    "unified_controls": [
+      "VUL-01"
+    ]
+  },
+  {
+    "rule_id": "VDR-TFR-PDD",
+    "rule": "Persistent drift detection",
+    "obligation": "SHOULD",
+    "what_it_requires": "Detect vulnerabilities on resources likely to drift.",
+    "timeframe": "Every 3 months down to every 7 days, by class",
+    "unified_controls": [
+      "VUL-01",
+      "CFG-01"
+    ]
+  },
+  {
+    "rule_id": "VDR-TFR-PCD",
+    "rule": "Persistently complete detection",
+    "obligation": "SHOULD",
+    "what_it_requires": "Detect vulnerabilities on resources not likely to drift.",
+    "timeframe": "Every 6 months down to monthly, by class",
+    "unified_controls": [
+      "VUL-01",
+      "AST-01"
+    ]
+  },
+  {
+    "rule_id": "VDR-TFR-PVR",
+    "rule": "Mitigation and remediation expectations",
+    "obligation": "SHOULD",
+    "what_it_requires": "Mitigate or remediate to lower the PAIN rating within set timeframes (see the tables below).",
+    "timeframe": "12 hours to 192 days from evaluation",
+    "unified_controls": [
+      "VUL-02"
+    ]
+  },
+  {
+    "rule_id": "VDR-TFR-RMN",
+    "rule": "Remaining vulnerabilities",
+    "obligation": "SHOULD",
+    "what_it_requires": "Mitigate or remediate remaining vulnerabilities during routine operations as the provider judges necessary.",
+    "timeframe": "Routine operations",
+    "unified_controls": [
+      "VUL-02"
+    ]
+  },
+  {
+    "rule_id": "VDR-TFR-KEV",
+    "rule": "Remediate KEVs",
+    "obligation": "SHOULD",
+    "what_it_requires": "Remediate KEVs by the CISA KEV Catalog due dates, even if fully mitigated (BOD 26-04).",
+    "timeframe": "CISA KEV due date",
+    "unified_controls": [
+      "VUL-07",
+      "RSK-04"
+    ]
+  },
+  {
+    "rule_id": "VDR-TFR-PSD",
+    "rule": "Persistent sample detection",
+    "obligation": "SHOULD",
+    "what_it_requires": "Detect vulnerabilities on representative samples of similar machine-based resources.",
+    "timeframe": "Every 14, 7, or 3 days, or daily, by class",
+    "unified_controls": [
+      "VUL-01"
+    ]
+  },
+  {
+    "rule_id": "VDR-TFR-MVX",
+    "rule": "Machine verification and validation (20x)",
+    "obligation": "SHOULD to MUST, by class",
+    "what_it_requires": "Persistently verify and validate machine-based resources.",
+    "timeframe": "Monthly down to every 3 days, by class",
+    "unified_controls": [
+      "VUL-01"
+    ]
+  },
+  {
+    "rule_id": "VDR-TFR-MVF",
+    "rule": "Machine verification and validation (Rev 5)",
+    "obligation": "SHOULD (Class B), MUST (Classes C and D)",
+    "what_it_requires": "Persistently verify and validate machine-based resources.",
+    "timeframe": "Monthly",
+    "unified_controls": [
+      "VUL-01"
+    ]
+  },
+  {
+    "rule_id": "VER-EVA-ELX",
+    "rule": "Evaluate exploitability",
+    "obligation": "MUST",
+    "what_it_requires": "Decide whether each vulnerability is likely exploitable in the context of the offering.",
+    "timeframe": "Within the VER-TFR-EVU window",
+    "unified_controls": [
+      "VUL-05"
+    ]
+  },
+  {
+    "rule_id": "VER-EVA-EIR",
+    "rule": "Evaluate internet reachability",
+    "obligation": "MUST",
+    "what_it_requires": "Decide whether each vulnerability is internet-reachable.",
+    "timeframe": "Within the VER-TFR-EVU window",
+    "unified_controls": [
+      "VUL-05"
+    ]
+  },
+  {
+    "rule_id": "VER-EVA-EPA",
+    "rule": "Estimate potential agency impact",
+    "obligation": "MUST",
+    "what_it_requires": "Estimate the likely impact on agencies and assign a PAIN rating from N0 to N5.",
+    "timeframe": "Within the VER-TFR-EVU window",
+    "unified_controls": [
+      "VUL-05"
+    ]
+  },
+  {
+    "rule_id": "VER-EVA-AIA",
+    "rule": "Assume it's automatable",
+    "obligation": "MUST",
+    "what_it_requires": "Assume exploitation can be automated unless there is evidence otherwise.",
+    "timeframe": "Ongoing",
+    "unified_controls": [
+      "VUL-05"
+    ]
+  },
+  {
+    "rule_id": "VER-EVA-GRV",
+    "rule": "Group vulnerabilities",
+    "obligation": "SHOULD",
+    "what_it_requires": "Group affected resources so the response applies to groups, not single instances.",
+    "timeframe": "Ongoing",
+    "unified_controls": [
+      "VUL-05"
+    ]
+  },
+  {
+    "rule_id": "VER-EVA-EFP",
+    "rule": "Evaluate false positives",
+    "obligation": "SHOULD",
+    "what_it_requires": "Decide whether detected vulnerabilities are false positives.",
+    "timeframe": "Ongoing",
+    "unified_controls": [
+      "VUL-05"
+    ]
+  },
+  {
+    "rule_id": "VER-EVA-EFA",
+    "rule": "Evaluation factors",
+    "obligation": "SHOULD",
+    "what_it_requires": "Weigh criticality, reachability, exploitability, detectability, prevalence, privilege, proximate vulnerabilities, and known threats.",
+    "timeframe": "Ongoing",
+    "unified_controls": [
+      "VUL-05",
+      "RSK-04"
+    ]
+  },
+  {
+    "rule_id": "VER-RPT-PER",
+    "rule": "Persistent reporting",
+    "obligation": "MUST",
+    "what_it_requires": "Report all detection and response activity since the previous report. Reports are FedRAMP certification data.",
+    "timeframe": "Persistent",
+    "unified_controls": [
+      "VUL-06",
+      "CMP-01"
+    ]
+  },
+  {
+    "rule_id": "VER-RPT-VDT",
+    "rule": "Vulnerability details",
+    "obligation": "MUST",
+    "what_it_requires": "For vulnerabilities not accepted, include the required data items, such as tracking ID, detection time, exploitability, PAIN history, and final disposition.",
+    "timeframe": "Each report",
+    "unified_controls": [
+      "VUL-06"
+    ]
+  },
+  {
+    "rule_id": "VER-RPT-AVI",
+    "rule": "Accepted vulnerability info",
+    "obligation": "MUST",
+    "what_it_requires": "For accepted vulnerabilities, include the required data items, including why the vulnerability was accepted.",
+    "timeframe": "Each report",
+    "unified_controls": [
+      "VUL-06",
+      "RSK-02"
+    ]
+  },
+  {
+    "rule_id": "VER-RPT-NID",
+    "rule": "Responsible disclosure",
+    "obligation": "MUST",
+    "what_it_requires": "Do not disclose exploitation-enabling details irresponsibly, but share enough for all necessary parties to make risk decisions.",
+    "timeframe": "Each report",
+    "unified_controls": [
+      "VUL-06",
+      "VUL-04"
+    ]
+  },
+  {
+    "rule_id": "VER-RPT-HLO",
+    "rule": "High-level overviews",
+    "obligation": "SHOULD",
+    "what_it_requires": "Give an overview of all vulnerability activity in the period, including bug bounties, penetration tests, and assessments.",
+    "timeframe": "Each report",
+    "unified_controls": [
+      "VUL-06",
+      "VUL-03"
+    ]
+  },
+  {
+    "rule_id": "VER-RPT-RPD",
+    "rule": "Responsible public disclosure",
+    "obligation": "MAY",
+    "what_it_requires": "Disclose vulnerabilities publicly or to others when that is unlikely to lead to exploitation.",
+    "timeframe": "As needed",
+    "unified_controls": [
+      "VUL-04"
+    ]
+  },
+  {
+    "rule_id": "VER-TFR-MHR",
+    "rule": "Monthly activity report",
+    "obligation": "MUST",
+    "what_it_requires": "Report detection and response activity in a consistent, human-readable format.",
+    "timeframe": "At least monthly",
+    "unified_controls": [
+      "VUL-06",
+      "CMP-01"
+    ]
+  },
+  {
+    "rule_id": "VER-TFR-MAV",
+    "rule": "Mark accepted vulnerabilities",
+    "obligation": "MUST",
+    "what_it_requires": "Classify any vulnerability not fully mitigated or remediated within 192 days of evaluation as accepted.",
+    "timeframe": "192 days from evaluation",
+    "unified_controls": [
+      "VUL-02",
+      "RSK-02"
+    ]
+  },
+  {
+    "rule_id": "VER-TFR-MRH",
+    "rule": "Historical activity",
+    "obligation": "SHOULD",
+    "what_it_requires": "Publish recent historical activity as JSON for automated retrieval and keep it current.",
+    "timeframe": "Monthly, 14 days, or 7 days, by class",
+    "unified_controls": [
+      "VUL-06"
+    ]
+  },
+  {
+    "rule_id": "VER-TFR-EVU",
+    "rule": "Evaluate vulnerabilities quickly",
+    "obligation": "SHOULD",
+    "what_it_requires": "Finish the VER-EVA evaluations soon after detection.",
+    "timeframe": "7, 5, or 2 days from detection, by class",
+    "unified_controls": [
+      "VUL-05"
+    ]
+  },
+  {
+    "rule_id": "VER-TFR-IRI",
+    "rule": "Internet-reachable incidents",
+    "obligation": "MAY or SHOULD, by class",
+    "what_it_requires": "Treat internet-reachable, likely exploitable vulnerabilities above N3 as FedRAMP reportable incidents until partially mitigated to N3 or below.",
+    "timeframe": "Until mitigated",
+    "unified_controls": [
+      "IR-02"
+    ]
+  },
+  {
+    "rule_id": "VER-TFR-NRI",
+    "rule": "Non-internet-reachable incidents",
+    "obligation": "MAY or SHOULD, by class",
+    "what_it_requires": "Treat likely exploitable, non-internet-reachable N5 vulnerabilities as FedRAMP reportable incidents until partially mitigated to N4 or below.",
+    "timeframe": "Until mitigated",
+    "unified_controls": [
+      "IR-02"
+    ]
+  },
+  {
+    "rule_id": "VER-FRP-ARP",
+    "rule": "Additional requirements (FedRAMP)",
+    "obligation": "FedRAMP MAY",
+    "what_it_requires": "FedRAMP may require more information, other reports, or a different frequency under a corrective action plan or agency agreement.",
+    "timeframe": "As required",
+    "unified_controls": [
+      "VUL-06"
+    ]
+  },
+  {
+    "rule_id": "VER-FRP-ADV",
+    "rule": "Sensitive details (FedRAMP)",
+    "obligation": "FedRAMP MAY",
+    "what_it_requires": "FedRAMP may require sensitive vulnerability details during review, response, or investigation.",
+    "timeframe": "As required",
+    "unified_controls": [
+      "VUL-06"
+    ]
+  },
+  {
+    "rule_id": "VER-AGM-RVR",
+    "rule": "Review vulnerability reports (agencies)",
+    "obligation": "Agencies SHOULD",
+    "what_it_requires": "Agencies review report data at sensible intervals, using automated processing of the machine-readable data.",
+    "timeframe": "Agency-set",
+    "unified_controls": [
+      "VUL-06"
+    ]
+  },
+  {
+    "rule_id": "VER-AGM-MAP",
+    "rule": "Maintain agency POA&Ms (agencies)",
+    "obligation": "Agencies SHOULD",
+    "what_it_requires": "Agencies use provider-reported vulnerability data to maintain their own POA&Ms.",
+    "timeframe": "Agency-set",
+    "unified_controls": [
+      "RSK-02"
+    ]
+  }
+]

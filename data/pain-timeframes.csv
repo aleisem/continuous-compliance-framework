@@ -1,0 +1,13 @@
+Variant (page order),PAIN rating,"Likely exploitable, internet-reachable","Likely exploitable, not internet-reachable",Not likely exploitable
+Variant 1,PAIN-5,4 days,8 days,32 days
+Variant 1,PAIN-4,8 days,32 days,64 days
+Variant 1,PAIN-3,32 days,64 days,192 days
+Variant 1,PAIN-2,96 days,160 days,192 days
+Variant 2,PAIN-5,2 days,4 days,16 days
+Variant 2,PAIN-4,4 days,8 days,64 days
+Variant 2,PAIN-3,16 days,32 days,128 days
+Variant 2,PAIN-2,48 days,128 days,192 days
+Variant 3 (maximums),PAIN-5,12 hours,1 day,8 days
+Variant 3 (maximums),PAIN-4,2 days,8 days,32 days
+Variant 3 (maximums),PAIN-3,8 days,16 days,64 days
+Variant 3 (maximums),PAIN-2,24 days,96 days,192 days
