@@ -1,0 +1,15 @@
+# Source workbook: contains private notes, never commit it
+Unified control framework FedRAMP ISO 27001 SOC 2.xlsx
+*.xlsx
+!dist/unified-control-framework.xlsx
+~$*.xlsx
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS
+.DS_Store
