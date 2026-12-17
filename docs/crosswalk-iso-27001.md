@@ -21,9 +21,9 @@ All 93 Annex A controls are mapped to at least one unified control. Annex A cont
 | `A.5.11` | 1 | [AST-02](domains/asset-management.md#ast-02) |
 | `A.5.12` | 1 | [AST-03](domains/asset-management.md#ast-03) |
 | `A.5.13` | 1 | [AST-03](domains/asset-management.md#ast-03) |
-| `A.5.14` | 1 | [DAT-02](domains/data-protection-crypto.md#dat-02) |
-| `A.5.15` | 1 | [IAM-03](domains/identity-access.md#iam-03) |
-| `A.5.16` | 1 | [IAM-01](domains/identity-access.md#iam-01) |
+| `A.5.14` | 2 | [IAM-09](domains/identity-access.md#iam-09), [DAT-02](domains/data-protection-crypto.md#dat-02) |
+| `A.5.15` | 2 | [IAM-03](domains/identity-access.md#iam-03), [IAM-09](domains/identity-access.md#iam-09) |
+| `A.5.16` | 2 | [IAM-01](domains/identity-access.md#iam-01), [IAM-09](domains/identity-access.md#iam-09) |
 | `A.5.17` | 2 | [IAM-05](domains/identity-access.md#iam-05), [IAM-06](domains/identity-access.md#iam-06) |
 | `A.5.18` | 2 | [IAM-01](domains/identity-access.md#iam-01), [IAM-02](domains/identity-access.md#iam-02) |
 | `A.5.19` | 1 | [TPR-01](domains/third-party-supply-chain.md#tpr-01) |
@@ -65,13 +65,13 @@ All 93 Annex A controls are mapped to at least one unified control. Annex A cont
 | `A.7.10` | 2 | [AST-04](domains/asset-management.md#ast-04), [PHY-01](domains/physical-security.md#phy-01) |
 | `A.7.11` | 1 | [PHY-01](domains/physical-security.md#phy-01) |
 | `A.7.12` | 1 | [PHY-01](domains/physical-security.md#phy-01) |
-| `A.7.13` | 1 | [PHY-01](domains/physical-security.md#phy-01) |
+| `A.7.13` | 3 | [PHY-01](domains/physical-security.md#phy-01), [MNT-01](domains/maintenance.md#mnt-01), [MNT-02](domains/maintenance.md#mnt-02) |
 | `A.7.14` | 2 | [AST-04](domains/asset-management.md#ast-04), [PHY-01](domains/physical-security.md#phy-01) |
 | `A.8.1` | 1 | [CFG-04](domains/configuration-change.md#cfg-04) |
-| `A.8.2` | 1 | [IAM-04](domains/identity-access.md#iam-04) |
+| `A.8.2` | 2 | [IAM-04](domains/identity-access.md#iam-04), [MNT-02](domains/maintenance.md#mnt-02) |
 | `A.8.3` | 1 | [IAM-03](domains/identity-access.md#iam-03) |
 | `A.8.4` | 1 | [SDL-03](domains/secure-development.md#sdl-03) |
-| `A.8.5` | 3 | [IAM-05](domains/identity-access.md#iam-05), [IAM-06](domains/identity-access.md#iam-06), [IAM-07](domains/identity-access.md#iam-07) |
+| `A.8.5` | 4 | [IAM-05](domains/identity-access.md#iam-05), [IAM-06](domains/identity-access.md#iam-06), [IAM-07](domains/identity-access.md#iam-07), [IAM-10](domains/identity-access.md#iam-10) |
 | `A.8.6` | 1 | [BCR-04](domains/continuity-recovery.md#bcr-04) |
 | `A.8.7` | 1 | [CFG-04](domains/configuration-change.md#cfg-04) |
 | `A.8.8` | 6 | [VUL-01](domains/vulnerability-management.md#vul-01), [VUL-02](domains/vulnerability-management.md#vul-02), [VUL-04](domains/vulnerability-management.md#vul-04), [VUL-05](domains/vulnerability-management.md#vul-05), [VUL-07](domains/vulnerability-management.md#vul-07), [VUL-08](domains/vulnerability-management.md#vul-08) |
@@ -92,9 +92,9 @@ All 93 Annex A controls are mapped to at least one unified control. Annex A cont
 | `A.8.23` | 1 | [NET-02](domains/network-security.md#net-02) |
 | `A.8.24` | 3 | [DAT-01](domains/data-protection-crypto.md#dat-01), [DAT-02](domains/data-protection-crypto.md#dat-02), [DAT-03](domains/data-protection-crypto.md#dat-03) |
 | `A.8.25` | 1 | [SDL-01](domains/secure-development.md#sdl-01) |
-| `A.8.26` | 1 | [SDL-01](domains/secure-development.md#sdl-01) |
+| `A.8.26` | 2 | [SDL-01](domains/secure-development.md#sdl-01), [SDL-05](domains/secure-development.md#sdl-05) |
 | `A.8.27` | 1 | [SDL-01](domains/secure-development.md#sdl-01) |
-| `A.8.28` | 1 | [SDL-02](domains/secure-development.md#sdl-02) |
+| `A.8.28` | 2 | [SDL-02](domains/secure-development.md#sdl-02), [SDL-05](domains/secure-development.md#sdl-05) |
 | `A.8.29` | 2 | [VUL-03](domains/vulnerability-management.md#vul-03), [SDL-02](domains/secure-development.md#sdl-02) |
 | `A.8.30` | 1 | [SDL-04](domains/secure-development.md#sdl-04) |
 | `A.8.31` | 1 | [SDL-03](domains/secure-development.md#sdl-03) |

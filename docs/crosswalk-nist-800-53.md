@@ -2,157 +2,521 @@
 
 # Crosswalk: NIST SP 800-53 Rev 5 (FedRAMP) to unified controls
 
-143 NIST SP 800-53 Rev 5 controls and control enhancements are cited across the 66 unified controls. Baselines follow NIST SP 800-53B; confirm parameters and additions against the official FedRAMP Rev 5 baseline.
+Every control and enhancement in the NIST SP 800-53B High baseline (370 in total: 188 base controls and 182 enhancements) maps to at least one of the 71 unified controls. `scripts/validate.py` fails if one goes missing.
 
-| NIST control | Unified controls | Control names |
-|---|---|---|
-| `AC-2` | [IAM-01](domains/identity-access.md#iam-01), [IAM-02](domains/identity-access.md#iam-02), [IAM-06](domains/identity-access.md#iam-06) | Account lifecycle (joiner, mover, leaver); User access reviews; Service accounts and secrets |
-| `AC-2(1)` | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
-| `AC-2(3)` | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
-| `AC-2(7)` | [IAM-04](domains/identity-access.md#iam-04) | Privileged access management |
-| `AC-2(12)` | [IAM-08](domains/identity-access.md#iam-08) | Suspicious account activity |
-| `AC-3` | [IAM-03](domains/identity-access.md#iam-03), [SDL-03](domains/secure-development.md#sdl-03) | Least privilege and role-based access; Environment separation and source code access |
-| `AC-4` | [DAT-05](domains/data-protection-crypto.md#dat-05), [NET-01](domains/network-security.md#net-01) | Data loss prevention and masking; Boundary protection and segmentation |
-| `AC-5` | [GOV-03](domains/governance-policy.md#gov-03) | Segregation of duties |
-| `AC-6` | [IAM-03](domains/identity-access.md#iam-03) | Least privilege and role-based access |
-| `AC-6(1)` | [IAM-03](domains/identity-access.md#iam-03) | Least privilege and role-based access |
-| `AC-6(2)` | [IAM-04](domains/identity-access.md#iam-04) | Privileged access management |
-| `AC-6(5)` | [IAM-03](domains/identity-access.md#iam-03) | Least privilege and role-based access |
-| `AC-6(7)` | [IAM-02](domains/identity-access.md#iam-02) | User access reviews |
-| `AC-6(9)` | [IAM-04](domains/identity-access.md#iam-04) | Privileged access management |
-| `AC-7` | [IAM-07](domains/identity-access.md#iam-07) | Remote access and session controls |
-| `AC-11` | [IAM-07](domains/identity-access.md#iam-07) | Remote access and session controls |
-| `AC-12` | [IAM-07](domains/identity-access.md#iam-07) | Remote access and session controls |
-| `AC-17` | [IAM-07](domains/identity-access.md#iam-07) | Remote access and session controls |
-| `AC-19` | [CFG-04](domains/configuration-change.md#cfg-04) | Endpoint security |
-| `AC-20` | [TPR-02](domains/third-party-supply-chain.md#tpr-02) | External cloud services and interconnections |
-| `AT-2` | [HR-03](domains/people-security.md#hr-03) | Awareness and role-based training |
-| `AT-2(2)` | [HR-03](domains/people-security.md#hr-03) | Awareness and role-based training |
-| `AT-3` | [HR-03](domains/people-security.md#hr-03) | Awareness and role-based training |
-| `AT-4` | [HR-03](domains/people-security.md#hr-03) | Awareness and role-based training |
-| `AU-2` | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
-| `AU-3` | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
-| `AU-4` | [BCR-04](domains/continuity-recovery.md#bcr-04) | Capacity and availability |
-| `AU-6` | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
-| `AU-8` | [LOG-03](domains/logging-monitoring.md#log-03) | Clock synchronization |
-| `AU-9` | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
-| `AU-11` | [LOG-01](domains/logging-monitoring.md#log-01), [DAT-04](domains/data-protection-crypto.md#dat-04) | Audit logging and retention; Retention, deletion, and records |
-| `AU-12` | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
-| `CA-2` | [CMP-02](domains/compliance-monitoring.md#cmp-02) | Independent assessment and audit |
-| `CA-2(1)` | [CMP-02](domains/compliance-monitoring.md#cmp-02) | Independent assessment and audit |
-| `CA-3` | [GOV-05](domains/governance-policy.md#gov-05), [TPR-02](domains/third-party-supply-chain.md#tpr-02) | Scope and system boundary; External cloud services and interconnections |
-| `CA-5` | [RSK-02](domains/risk-management.md#rsk-02), [VUL-02](domains/vulnerability-management.md#vul-02), [VUL-06](domains/vulnerability-management.md#vul-06), [CMP-01](domains/compliance-monitoring.md#cmp-01), [CMP-03](domains/compliance-monitoring.md#cmp-03) | Risk treatment, acceptance, and POA&M; Mitigation and remediation timelines; Vulnerability reporting; Continuous monitoring (ConMon); Management review and corrective action |
-| `CA-6` | [CMP-02](domains/compliance-monitoring.md#cmp-02) | Independent assessment and audit |
-| `CA-7` | [CFG-01](domains/configuration-change.md#cfg-01), [VUL-01](domains/vulnerability-management.md#vul-01), [VUL-06](domains/vulnerability-management.md#vul-06), [VUL-08](domains/vulnerability-management.md#vul-08), [CMP-01](domains/compliance-monitoring.md#cmp-01) | Secure baseline configurations; Vulnerability detection; Vulnerability reporting; Detection and response process failures; Continuous monitoring (ConMon) |
-| `CA-8` | [VUL-03](domains/vulnerability-management.md#vul-03) | Penetration testing |
-| `CA-8(1)` | [VUL-03](domains/vulnerability-management.md#vul-03) | Penetration testing |
-| `CM-2` | [CFG-01](domains/configuration-change.md#cfg-01) | Secure baseline configurations |
-| `CM-3` | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
-| `CM-4` | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
-| `CM-5` | [CFG-02](domains/configuration-change.md#cfg-02), [SDL-03](domains/secure-development.md#sdl-03) | Change management; Environment separation and source code access |
-| `CM-6` | [CFG-01](domains/configuration-change.md#cfg-01), [CFG-04](domains/configuration-change.md#cfg-04) | Secure baseline configurations; Endpoint security |
-| `CM-7` | [CFG-01](domains/configuration-change.md#cfg-01), [CFG-03](domains/configuration-change.md#cfg-03) | Secure baseline configurations; Least functionality and software installation |
-| `CM-8` | [GOV-05](domains/governance-policy.md#gov-05), [AST-01](domains/asset-management.md#ast-01), [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Scope and system boundary; Asset inventory; Software supply chain |
-| `CM-10` | [CFG-03](domains/configuration-change.md#cfg-03), [CMP-04](domains/compliance-monitoring.md#cmp-04) | Least functionality and software installation; Legal, regulatory, and contractual requirements |
-| `CM-11` | [CFG-03](domains/configuration-change.md#cfg-03) | Least functionality and software installation |
-| `CP-1` | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
-| `CP-2` | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
-| `CP-2(2)` | [BCR-04](domains/continuity-recovery.md#bcr-04) | Capacity and availability |
-| `CP-4` | [BCR-03](domains/continuity-recovery.md#bcr-03) | Contingency plan testing |
-| `CP-6` | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
-| `CP-7` | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
-| `CP-9` | [BCR-02](domains/continuity-recovery.md#bcr-02) | Backups |
-| `CP-9(1)` | [BCR-02](domains/continuity-recovery.md#bcr-02) | Backups |
-| `CP-10` | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
-| `IA-2(1)` | [IAM-04](domains/identity-access.md#iam-04), [IAM-05](domains/identity-access.md#iam-05) | Privileged access management; MFA and phishing-resistant authentication |
-| `IA-2(2)` | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
-| `IA-2(8)` | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
-| `IA-3` | [IAM-06](domains/identity-access.md#iam-06) | Service accounts and secrets |
-| `IA-5` | [IAM-05](domains/identity-access.md#iam-05), [IAM-06](domains/identity-access.md#iam-06) | MFA and phishing-resistant authentication; Service accounts and secrets |
-| `IR-1` | [IR-01](domains/incident-response.md#ir-01) | Incident response plan, testing, and training |
-| `IR-2` | [IR-01](domains/incident-response.md#ir-01) | Incident response plan, testing, and training |
-| `IR-3` | [IR-01](domains/incident-response.md#ir-01) | Incident response plan, testing, and training |
-| `IR-4` | [IR-02](domains/incident-response.md#ir-02), [IR-03](domains/incident-response.md#ir-03) | Incident handling and reporting; Lessons learned |
-| `IR-5` | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
-| `IR-6` | [GOV-04](domains/governance-policy.md#gov-04), [IR-02](domains/incident-response.md#ir-02) | Authorities and special interest groups; Incident handling and reporting |
-| `IR-7` | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
-| `IR-8` | [IR-01](domains/incident-response.md#ir-01), [IR-03](domains/incident-response.md#ir-03) | Incident response plan, testing, and training; Lessons learned |
-| `MP-3` | [AST-03](domains/asset-management.md#ast-03) | Data classification and labeling |
-| `MP-6` | [AST-04](domains/asset-management.md#ast-04), [DAT-04](domains/data-protection-crypto.md#dat-04) | Media sanitization and disposal; Retention, deletion, and records |
-| `PE-2` | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
-| `PE-3` | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
-| `PE-6` | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
-| `PE-8` | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
-| `PE-13` | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
-| `PE-14` | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
-| `PL-1` | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
-| `PL-2` | [GOV-05](domains/governance-policy.md#gov-05), [CMP-04](domains/compliance-monitoring.md#cmp-04) | Scope and system boundary; Legal, regulatory, and contractual requirements |
-| `PL-4` | [AST-02](domains/asset-management.md#ast-02), [HR-02](domains/people-security.md#hr-02) | Acceptable use and return of assets; Terms, NDAs, and sanctions |
-| `PL-8` | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
-| `PM-1` | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
-| `PM-2` | [GOV-02](domains/governance-policy.md#gov-02) | Roles, responsibilities, and leadership oversight |
-| `PM-4` | [RSK-02](domains/risk-management.md#rsk-02) | Risk treatment, acceptance, and POA&M |
-| `PM-5` | [AST-01](domains/asset-management.md#ast-01) | Asset inventory |
-| `PM-6` | [CMP-03](domains/compliance-monitoring.md#cmp-03) | Management review and corrective action |
-| `PM-9` | [RSK-01](domains/risk-management.md#rsk-01) | Risk assessment and register |
-| `PM-10` | [GOV-02](domains/governance-policy.md#gov-02) | Roles, responsibilities, and leadership oversight |
-| `PM-14` | [CMP-03](domains/compliance-monitoring.md#cmp-03) | Management review and corrective action |
-| `PM-15` | [GOV-04](domains/governance-policy.md#gov-04) | Authorities and special interest groups |
-| `PM-16` | [RSK-04](domains/risk-management.md#rsk-04) | Threat intelligence |
-| `PM-28` | [RSK-01](domains/risk-management.md#rsk-01) | Risk assessment and register |
-| `PM-29` | [GOV-02](domains/governance-policy.md#gov-02) | Roles, responsibilities, and leadership oversight |
-| `PM-31` | [CMP-01](domains/compliance-monitoring.md#cmp-01) | Continuous monitoring (ConMon) |
-| `PS-2` | [HR-01](domains/people-security.md#hr-01) | Screening |
-| `PS-3` | [HR-01](domains/people-security.md#hr-01) | Screening |
-| `PS-4` | [AST-02](domains/asset-management.md#ast-02), [IAM-01](domains/identity-access.md#iam-01) | Acceptable use and return of assets; Account lifecycle (joiner, mover, leaver) |
-| `PS-5` | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
-| `PS-6` | [HR-02](domains/people-security.md#hr-02) | Terms, NDAs, and sanctions |
-| `PS-8` | [HR-02](domains/people-security.md#hr-02) | Terms, NDAs, and sanctions |
-| `RA-2` | [AST-03](domains/asset-management.md#ast-03) | Data classification and labeling |
-| `RA-3` | [RSK-01](domains/risk-management.md#rsk-01), [RSK-04](domains/risk-management.md#rsk-04), [VUL-05](domains/vulnerability-management.md#vul-05) | Risk assessment and register; Threat intelligence; Vulnerability evaluation and PAIN rating |
-| `RA-5` | [VUL-01](domains/vulnerability-management.md#vul-01), [VUL-02](domains/vulnerability-management.md#vul-02), [VUL-05](domains/vulnerability-management.md#vul-05), [VUL-06](domains/vulnerability-management.md#vul-06), [VUL-07](domains/vulnerability-management.md#vul-07), [VUL-08](domains/vulnerability-management.md#vul-08), [SDL-02](domains/secure-development.md#sdl-02) | Vulnerability detection; Mitigation and remediation timelines; Vulnerability evaluation and PAIN rating; Vulnerability reporting; Known exploited vulnerabilities (KEVs); Detection and response process failures; Security testing in the pipeline |
-| `RA-5(2)` | [VUL-01](domains/vulnerability-management.md#vul-01) | Vulnerability detection |
-| `RA-5(5)` | [VUL-01](domains/vulnerability-management.md#vul-01) | Vulnerability detection |
-| `RA-5(11)` | [VUL-04](domains/vulnerability-management.md#vul-04) | Vulnerability disclosure program |
-| `RA-7` | [RSK-02](domains/risk-management.md#rsk-02) | Risk treatment, acceptance, and POA&M |
-| `SA-3` | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
-| `SA-4` | [SDL-04](domains/secure-development.md#sdl-04), [CMP-04](domains/compliance-monitoring.md#cmp-04) | Outsourced development; Legal, regulatory, and contractual requirements |
-| `SA-8` | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
-| `SA-9` | [SDL-04](domains/secure-development.md#sdl-04), [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Outsourced development; Vendor risk management |
-| `SA-9(2)` | [TPR-02](domains/third-party-supply-chain.md#tpr-02) | External cloud services and interconnections |
-| `SA-10` | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
-| `SA-11` | [SDL-02](domains/secure-development.md#sdl-02), [SDL-04](domains/secure-development.md#sdl-04) | Security testing in the pipeline; Outsourced development |
-| `SA-15` | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
-| `SA-22` | [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Software supply chain |
-| `SC-2` | [SDL-03](domains/secure-development.md#sdl-03) | Environment separation and source code access |
-| `SC-5` | [BCR-04](domains/continuity-recovery.md#bcr-04), [NET-02](domains/network-security.md#net-02) | Capacity and availability; Network services, DNS, and web filtering |
-| `SC-7` | [DAT-05](domains/data-protection-crypto.md#dat-05), [NET-01](domains/network-security.md#net-01) | Data loss prevention and masking; Boundary protection and segmentation |
-| `SC-7(5)` | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
-| `SC-8` | [DAT-02](domains/data-protection-crypto.md#dat-02) | Encryption in transit |
-| `SC-8(1)` | [DAT-02](domains/data-protection-crypto.md#dat-02) | Encryption in transit |
-| `SC-12` | [DAT-03](domains/data-protection-crypto.md#dat-03) | Key and certificate management |
-| `SC-13` | [DAT-01](domains/data-protection-crypto.md#dat-01), [DAT-02](domains/data-protection-crypto.md#dat-02) | Encryption at rest; Encryption in transit |
-| `SC-17` | [DAT-03](domains/data-protection-crypto.md#dat-03) | Key and certificate management |
-| `SC-20` | [NET-02](domains/network-security.md#net-02) | Network services, DNS, and web filtering |
-| `SC-21` | [NET-02](domains/network-security.md#net-02) | Network services, DNS, and web filtering |
-| `SC-22` | [NET-02](domains/network-security.md#net-02) | Network services, DNS, and web filtering |
-| `SC-28` | [CFG-04](domains/configuration-change.md#cfg-04), [DAT-01](domains/data-protection-crypto.md#dat-01) | Endpoint security; Encryption at rest |
-| `SC-28(1)` | [DAT-01](domains/data-protection-crypto.md#dat-01) | Encryption at rest |
-| `SI-2` | [VUL-02](domains/vulnerability-management.md#vul-02), [VUL-05](domains/vulnerability-management.md#vul-05), [VUL-07](domains/vulnerability-management.md#vul-07) | Mitigation and remediation timelines; Vulnerability evaluation and PAIN rating; Known exploited vulnerabilities (KEVs) |
-| `SI-3` | [CFG-04](domains/configuration-change.md#cfg-04) | Endpoint security |
-| `SI-4` | [IAM-08](domains/identity-access.md#iam-08), [VUL-08](domains/vulnerability-management.md#vul-08), [LOG-02](domains/logging-monitoring.md#log-02) | Suspicious account activity; Detection and response process failures; Central monitoring (SIEM) and log review |
-| `SI-5` | [GOV-04](domains/governance-policy.md#gov-04), [RSK-04](domains/risk-management.md#rsk-04), [VUL-07](domains/vulnerability-management.md#vul-07) | Authorities and special interest groups; Threat intelligence; Known exploited vulnerabilities (KEVs) |
-| `SI-7` | [SDL-02](domains/secure-development.md#sdl-02) | Security testing in the pipeline |
-| `SI-12` | [DAT-04](domains/data-protection-crypto.md#dat-04) | Retention, deletion, and records |
-| `SR-2` | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
-| `SR-3` | [TPR-01](domains/third-party-supply-chain.md#tpr-01), [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Vendor risk management; Software supply chain |
-| `SR-6` | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
-| `SR-11` | [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Software supply chain |
-| `SR-12` | [AST-04](domains/asset-management.md#ast-04) | Media sanitization and disposal |
+Baseline membership is read from the official NIST OSCAL profiles vendored in [`reference/nist-800-53b/`](../reference/nist-800-53b/). The Baseline column shows the lowest baseline each item appears in: `L` is Low, Moderate, and High; `M` is Moderate and High; `H` is High only.
+
+FedRAMP High adds its own controls and parameter values on top of NIST High, so check the official FedRAMP Rev 5 High baseline before using this in an SSP.
+
+## Coverage
+
+| Baseline | Base controls | Enhancements | Total | Mapped | Covered |
+|---|---|---|---|---|---|
+| High | 188 | 182 | 370 | 370 | 100% |
+| Moderate | 177 | 110 | 287 | 287 | 100% |
+| Low | 131 | 18 | 149 | 149 | 100% |
+
+The control map also cites 15 identifiers from outside the Low, Moderate, and High baselines: `AC-2(7)`, `PM-1`, `PM-2`, `PM-4`, `PM-5`, `PM-6`, `PM-9`, `PM-10`, `PM-14`, `PM-15`, `PM-16`, `PM-28`, `PM-29`, `PM-31`, `RA-8`. PM controls are program management, PT controls and RA-8 are the privacy baseline, and AC-2(7) is not baselined.
+
+## AC
+
+18 base controls and 28 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `AC-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `AC-2` | L | [IAM-01](domains/identity-access.md#iam-01), [IAM-02](domains/identity-access.md#iam-02), [IAM-06](domains/identity-access.md#iam-06) | Account lifecycle (joiner, mover, leaver); User access reviews; Service accounts and secrets |
+| `AC-2(1)` | M | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `AC-2(2)` | M | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `AC-2(3)` | M | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `AC-2(4)` | M | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `AC-2(5)` | M | [IAM-10](domains/identity-access.md#iam-10) | System use notification and session integrity |
+| `AC-2(11)` | H | [IAM-03](domains/identity-access.md#iam-03) | Least privilege and role-based access |
+| `AC-2(12)` | H | [IAM-08](domains/identity-access.md#iam-08) | Suspicious account activity |
+| `AC-2(13)` | M | [IAM-08](domains/identity-access.md#iam-08) | Suspicious account activity |
+| `AC-3` | L | [IAM-03](domains/identity-access.md#iam-03), [SDL-03](domains/secure-development.md#sdl-03) | Least privilege and role-based access; Environment separation and source code access |
+| `AC-4` | M | [DAT-05](domains/data-protection-crypto.md#dat-05), [NET-01](domains/network-security.md#net-01) | Data loss prevention and masking; Boundary protection and segmentation |
+| `AC-4(4)` | H | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
+| `AC-5` | M | [GOV-03](domains/governance-policy.md#gov-03) | Segregation of duties |
+| `AC-6` | M | [IAM-03](domains/identity-access.md#iam-03) | Least privilege and role-based access |
+| `AC-6(1)` | M | [IAM-03](domains/identity-access.md#iam-03) | Least privilege and role-based access |
+| `AC-6(2)` | M | [IAM-04](domains/identity-access.md#iam-04) | Privileged access management |
+| `AC-6(3)` | H | [IAM-04](domains/identity-access.md#iam-04) | Privileged access management |
+| `AC-6(5)` | M | [IAM-03](domains/identity-access.md#iam-03) | Least privilege and role-based access |
+| `AC-6(7)` | M | [IAM-02](domains/identity-access.md#iam-02) | User access reviews |
+| `AC-6(9)` | M | [IAM-04](domains/identity-access.md#iam-04) | Privileged access management |
+| `AC-6(10)` | M | [IAM-04](domains/identity-access.md#iam-04) | Privileged access management |
+| `AC-7` | L | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-8` | L | [IAM-10](domains/identity-access.md#iam-10) | System use notification and session integrity |
+| `AC-10` | H | [IAM-10](domains/identity-access.md#iam-10) | System use notification and session integrity |
+| `AC-11` | M | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-11(1)` | M | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-12` | M | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-14` | L | [IAM-09](domains/identity-access.md#iam-09) | External users and public content |
+| `AC-17` | L | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-17(1)` | M | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-17(2)` | M | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-17(3)` | M | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-17(4)` | M | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-18` | L | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-18(1)` | M | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-18(3)` | M | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-18(4)` | H | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-18(5)` | H | [IAM-07](domains/identity-access.md#iam-07) | Remote and wireless access |
+| `AC-19` | L | [CFG-04](domains/configuration-change.md#cfg-04) | Endpoint security |
+| `AC-19(5)` | M | [CFG-04](domains/configuration-change.md#cfg-04) | Endpoint security |
+| `AC-20` | L | [TPR-02](domains/third-party-supply-chain.md#tpr-02) | External cloud services and interconnections |
+| `AC-20(1)` | M | [TPR-02](domains/third-party-supply-chain.md#tpr-02) | External cloud services and interconnections |
+| `AC-20(2)` | M | [TPR-02](domains/third-party-supply-chain.md#tpr-02) | External cloud services and interconnections |
+| `AC-21` | M | [IAM-09](domains/identity-access.md#iam-09) | External users and public content |
+| `AC-22` | L | [IAM-09](domains/identity-access.md#iam-09) | External users and public content |
+
+## AT
+
+4 base controls and 2 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `AT-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `AT-2` | L | [HR-03](domains/people-security.md#hr-03) | Awareness and role-based training |
+| `AT-2(2)` | L | [HR-03](domains/people-security.md#hr-03) | Awareness and role-based training |
+| `AT-2(3)` | M | [HR-03](domains/people-security.md#hr-03) | Awareness and role-based training |
+| `AT-3` | L | [HR-03](domains/people-security.md#hr-03) | Awareness and role-based training |
+| `AT-4` | L | [HR-03](domains/people-security.md#hr-03) | Awareness and role-based training |
+
+## AU
+
+12 base controls and 13 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `AU-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `AU-2` | L | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-3` | L | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-3(1)` | M | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-4` | L | [BCR-04](domains/continuity-recovery.md#bcr-04) | Capacity and availability |
+| `AU-5` | L | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-5(1)` | H | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-5(2)` | H | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-6` | L | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `AU-6(1)` | M | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `AU-6(3)` | M | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `AU-6(5)` | H | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `AU-6(6)` | H | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `AU-7` | M | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `AU-7(1)` | M | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `AU-8` | L | [LOG-03](domains/logging-monitoring.md#log-03) | Clock synchronization |
+| `AU-9` | L | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-9(2)` | H | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-9(3)` | H | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-9(4)` | M | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-10` | H | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-11` | L | [LOG-01](domains/logging-monitoring.md#log-01), [DAT-04](domains/data-protection-crypto.md#dat-04) | Audit logging and retention; Retention, deletion, and records |
+| `AU-12` | L | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-12(1)` | H | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+| `AU-12(3)` | H | [LOG-01](domains/logging-monitoring.md#log-01) | Audit logging and retention |
+
+## CA
+
+8 base controls and 6 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `CA-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `CA-2` | L | [CMP-02](domains/compliance-monitoring.md#cmp-02) | Independent assessment and audit |
+| `CA-2(1)` | M | [CMP-02](domains/compliance-monitoring.md#cmp-02) | Independent assessment and audit |
+| `CA-2(2)` | H | [CMP-02](domains/compliance-monitoring.md#cmp-02) | Independent assessment and audit |
+| `CA-3` | L | [GOV-05](domains/governance-policy.md#gov-05), [TPR-02](domains/third-party-supply-chain.md#tpr-02) | Scope and system boundary; External cloud services and interconnections |
+| `CA-3(6)` | H | [TPR-02](domains/third-party-supply-chain.md#tpr-02) | External cloud services and interconnections |
+| `CA-5` | L | [RSK-02](domains/risk-management.md#rsk-02), [VUL-02](domains/vulnerability-management.md#vul-02), [VUL-06](domains/vulnerability-management.md#vul-06), [CMP-01](domains/compliance-monitoring.md#cmp-01), [CMP-03](domains/compliance-monitoring.md#cmp-03) | Risk treatment, acceptance, and POA&M; Mitigation and remediation timelines; Vulnerability reporting; Continuous monitoring (ConMon); Management review and corrective action |
+| `CA-6` | L | [CMP-02](domains/compliance-monitoring.md#cmp-02) | Independent assessment and audit |
+| `CA-7` | L | [CFG-01](domains/configuration-change.md#cfg-01), [VUL-01](domains/vulnerability-management.md#vul-01), [VUL-06](domains/vulnerability-management.md#vul-06), [VUL-08](domains/vulnerability-management.md#vul-08), [CMP-01](domains/compliance-monitoring.md#cmp-01) | Secure baseline configurations; Vulnerability detection; Vulnerability reporting; Detection and response process failures; Continuous monitoring (ConMon) |
+| `CA-7(1)` | M | [CMP-01](domains/compliance-monitoring.md#cmp-01) | Continuous monitoring (ConMon) |
+| `CA-7(4)` | L | [CMP-01](domains/compliance-monitoring.md#cmp-01) | Continuous monitoring (ConMon) |
+| `CA-8` | H | [VUL-03](domains/vulnerability-management.md#vul-03) | Penetration testing |
+| `CA-8(1)` | H | [VUL-03](domains/vulnerability-management.md#vul-03) | Penetration testing |
+| `CA-9` | L | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
+
+## CM
+
+12 base controls and 20 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `CM-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `CM-2` | L | [CFG-01](domains/configuration-change.md#cfg-01) | Secure baseline configurations |
+| `CM-2(2)` | M | [CFG-01](domains/configuration-change.md#cfg-01) | Secure baseline configurations |
+| `CM-2(3)` | M | [CFG-01](domains/configuration-change.md#cfg-01) | Secure baseline configurations |
+| `CM-2(7)` | M | [CFG-01](domains/configuration-change.md#cfg-01) | Secure baseline configurations |
+| `CM-3` | M | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `CM-3(1)` | H | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `CM-3(2)` | M | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `CM-3(4)` | M | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `CM-3(6)` | H | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `CM-4` | L | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `CM-4(1)` | H | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `CM-4(2)` | M | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `CM-5` | L | [CFG-02](domains/configuration-change.md#cfg-02), [SDL-03](domains/secure-development.md#sdl-03) | Change management; Environment separation and source code access |
+| `CM-5(1)` | H | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `CM-6` | L | [CFG-01](domains/configuration-change.md#cfg-01), [CFG-04](domains/configuration-change.md#cfg-04) | Secure baseline configurations; Endpoint security |
+| `CM-6(1)` | H | [CFG-01](domains/configuration-change.md#cfg-01) | Secure baseline configurations |
+| `CM-6(2)` | H | [CFG-01](domains/configuration-change.md#cfg-01) | Secure baseline configurations |
+| `CM-7` | L | [CFG-01](domains/configuration-change.md#cfg-01), [CFG-03](domains/configuration-change.md#cfg-03) | Secure baseline configurations; Least functionality and isolation |
+| `CM-7(1)` | M | [CFG-03](domains/configuration-change.md#cfg-03) | Least functionality and isolation |
+| `CM-7(2)` | M | [CFG-03](domains/configuration-change.md#cfg-03) | Least functionality and isolation |
+| `CM-7(5)` | M | [CFG-03](domains/configuration-change.md#cfg-03) | Least functionality and isolation |
+| `CM-8` | L | [GOV-05](domains/governance-policy.md#gov-05), [AST-01](domains/asset-management.md#ast-01), [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Scope and system boundary; Asset inventory; Software supply chain |
+| `CM-8(1)` | M | [AST-01](domains/asset-management.md#ast-01) | Asset inventory |
+| `CM-8(2)` | H | [AST-01](domains/asset-management.md#ast-01) | Asset inventory |
+| `CM-8(3)` | M | [AST-01](domains/asset-management.md#ast-01) | Asset inventory |
+| `CM-8(4)` | H | [AST-01](domains/asset-management.md#ast-01) | Asset inventory |
+| `CM-9` | M | [CFG-01](domains/configuration-change.md#cfg-01) | Secure baseline configurations |
+| `CM-10` | L | [CFG-03](domains/configuration-change.md#cfg-03), [CMP-04](domains/compliance-monitoring.md#cmp-04) | Least functionality and isolation; Legal, regulatory, and contractual requirements |
+| `CM-11` | L | [CFG-03](domains/configuration-change.md#cfg-03) | Least functionality and isolation |
+| `CM-12` | M | [AST-01](domains/asset-management.md#ast-01) | Asset inventory |
+| `CM-12(1)` | M | [AST-01](domains/asset-management.md#ast-01) | Asset inventory |
+
+## CP
+
+9 base controls and 26 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `CP-1` | L | [GOV-01](domains/governance-policy.md#gov-01), [BCR-01](domains/continuity-recovery.md#bcr-01) | Information security policy set; Contingency and continuity plan |
+| `CP-2` | L | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-2(1)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-2(2)` | H | [BCR-04](domains/continuity-recovery.md#bcr-04) | Capacity and availability |
+| `CP-2(3)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-2(5)` | H | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-2(8)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-3` | L | [BCR-03](domains/continuity-recovery.md#bcr-03) | Contingency plan testing |
+| `CP-3(1)` | H | [BCR-03](domains/continuity-recovery.md#bcr-03) | Contingency plan testing |
+| `CP-4` | L | [BCR-03](domains/continuity-recovery.md#bcr-03) | Contingency plan testing |
+| `CP-4(1)` | M | [BCR-03](domains/continuity-recovery.md#bcr-03) | Contingency plan testing |
+| `CP-4(2)` | H | [BCR-03](domains/continuity-recovery.md#bcr-03) | Contingency plan testing |
+| `CP-6` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-6(1)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-6(2)` | H | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-6(3)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-7` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-7(1)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-7(2)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-7(3)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-7(4)` | H | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-8` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-8(1)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-8(2)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-8(3)` | H | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-8(4)` | H | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-9` | L | [BCR-02](domains/continuity-recovery.md#bcr-02) | Backups |
+| `CP-9(1)` | M | [BCR-02](domains/continuity-recovery.md#bcr-02) | Backups |
+| `CP-9(2)` | H | [BCR-02](domains/continuity-recovery.md#bcr-02) | Backups |
+| `CP-9(3)` | H | [BCR-02](domains/continuity-recovery.md#bcr-02) | Backups |
+| `CP-9(5)` | H | [BCR-02](domains/continuity-recovery.md#bcr-02) | Backups |
+| `CP-9(8)` | M | [BCR-02](domains/continuity-recovery.md#bcr-02) | Backups |
+| `CP-10` | L | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-10(2)` | M | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+| `CP-10(4)` | H | [BCR-01](domains/continuity-recovery.md#bcr-01) | Contingency and continuity plan |
+
+## IA
+
+10 base controls and 16 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `IA-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `IA-2` | L | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-2(1)` | L | [IAM-04](domains/identity-access.md#iam-04), [IAM-05](domains/identity-access.md#iam-05) | Privileged access management; MFA and phishing-resistant authentication |
+| `IA-2(2)` | L | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-2(5)` | H | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-2(8)` | L | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-2(12)` | L | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-3` | M | [IAM-06](domains/identity-access.md#iam-06) | Service accounts and secrets |
+| `IA-4` | L | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `IA-4(4)` | M | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `IA-5` | L | [IAM-05](domains/identity-access.md#iam-05), [IAM-06](domains/identity-access.md#iam-06) | MFA and phishing-resistant authentication; Service accounts and secrets |
+| `IA-5(1)` | L | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-5(2)` | M | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-5(6)` | M | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-6` | L | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-7` | L | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-8` | L | [IAM-09](domains/identity-access.md#iam-09) | External users and public content |
+| `IA-8(1)` | L | [IAM-09](domains/identity-access.md#iam-09) | External users and public content |
+| `IA-8(2)` | L | [IAM-09](domains/identity-access.md#iam-09) | External users and public content |
+| `IA-8(4)` | L | [IAM-09](domains/identity-access.md#iam-09) | External users and public content |
+| `IA-11` | L | [IAM-05](domains/identity-access.md#iam-05) | MFA and phishing-resistant authentication |
+| `IA-12` | M | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `IA-12(2)` | M | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `IA-12(3)` | M | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `IA-12(4)` | H | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `IA-12(5)` | M | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+
+## IR
+
+8 base controls and 10 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `IR-1` | L | [GOV-01](domains/governance-policy.md#gov-01), [IR-01](domains/incident-response.md#ir-01) | Information security policy set; Incident response plan, testing, and training |
+| `IR-2` | L | [IR-01](domains/incident-response.md#ir-01) | Incident response plan, testing, and training |
+| `IR-2(1)` | H | [IR-01](domains/incident-response.md#ir-01) | Incident response plan, testing, and training |
+| `IR-2(2)` | H | [IR-01](domains/incident-response.md#ir-01) | Incident response plan, testing, and training |
+| `IR-3` | M | [IR-01](domains/incident-response.md#ir-01) | Incident response plan, testing, and training |
+| `IR-3(2)` | M | [IR-01](domains/incident-response.md#ir-01) | Incident response plan, testing, and training |
+| `IR-4` | L | [IR-02](domains/incident-response.md#ir-02), [IR-03](domains/incident-response.md#ir-03) | Incident handling and reporting; Lessons learned |
+| `IR-4(1)` | M | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
+| `IR-4(4)` | H | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
+| `IR-4(11)` | H | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
+| `IR-5` | L | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
+| `IR-5(1)` | H | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
+| `IR-6` | L | [GOV-04](domains/governance-policy.md#gov-04), [IR-02](domains/incident-response.md#ir-02) | Authorities and special interest groups; Incident handling and reporting |
+| `IR-6(1)` | M | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
+| `IR-6(3)` | M | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
+| `IR-7` | L | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
+| `IR-7(1)` | M | [IR-02](domains/incident-response.md#ir-02) | Incident handling and reporting |
+| `IR-8` | L | [IR-01](domains/incident-response.md#ir-01), [IR-03](domains/incident-response.md#ir-03) | Incident response plan, testing, and training; Lessons learned |
+
+## MA
+
+6 base controls and 6 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `MA-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `MA-2` | L | [MNT-01](domains/maintenance.md#mnt-01) | Controlled maintenance |
+| `MA-2(2)` | H | [MNT-01](domains/maintenance.md#mnt-01) | Controlled maintenance |
+| `MA-3` | M | [MNT-01](domains/maintenance.md#mnt-01) | Controlled maintenance |
+| `MA-3(1)` | M | [MNT-01](domains/maintenance.md#mnt-01) | Controlled maintenance |
+| `MA-3(2)` | M | [MNT-01](domains/maintenance.md#mnt-01) | Controlled maintenance |
+| `MA-3(3)` | M | [MNT-01](domains/maintenance.md#mnt-01) | Controlled maintenance |
+| `MA-4` | L | [MNT-02](domains/maintenance.md#mnt-02) | Remote (nonlocal) maintenance |
+| `MA-4(3)` | H | [MNT-02](domains/maintenance.md#mnt-02) | Remote (nonlocal) maintenance |
+| `MA-5` | L | [MNT-01](domains/maintenance.md#mnt-01) | Controlled maintenance |
+| `MA-5(1)` | H | [MNT-01](domains/maintenance.md#mnt-01) | Controlled maintenance |
+| `MA-6` | M | [MNT-01](domains/maintenance.md#mnt-01) | Controlled maintenance |
+
+## MP
+
+7 base controls and 3 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `MP-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `MP-2` | L | [AST-04](domains/asset-management.md#ast-04) | Media protection and disposal |
+| `MP-3` | M | [AST-03](domains/asset-management.md#ast-03) | Data classification and labeling |
+| `MP-4` | M | [AST-04](domains/asset-management.md#ast-04) | Media protection and disposal |
+| `MP-5` | M | [AST-04](domains/asset-management.md#ast-04) | Media protection and disposal |
+| `MP-6` | L | [AST-04](domains/asset-management.md#ast-04), [DAT-04](domains/data-protection-crypto.md#dat-04) | Media protection and disposal; Retention, deletion, and records |
+| `MP-6(1)` | H | [AST-04](domains/asset-management.md#ast-04) | Media protection and disposal |
+| `MP-6(2)` | H | [AST-04](domains/asset-management.md#ast-04) | Media protection and disposal |
+| `MP-6(3)` | H | [AST-04](domains/asset-management.md#ast-04) | Media protection and disposal |
+| `MP-7` | L | [AST-04](domains/asset-management.md#ast-04) | Media protection and disposal |
+
+## PE
+
+17 base controls and 8 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `PE-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `PE-2` | L | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-3` | L | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-3(1)` | H | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-4` | M | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-5` | M | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-6` | L | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-6(1)` | M | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-6(4)` | H | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-8` | L | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-8(1)` | H | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-9` | M | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-10` | M | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-11` | M | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-11(1)` | H | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-12` | L | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-13` | L | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-13(1)` | M | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-13(2)` | H | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-14` | L | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-15` | L | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-15(1)` | H | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-16` | L | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-17` | M | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+| `PE-18` | H | [PHY-01](domains/physical-security.md#phy-01) | Physical and environmental (mostly inherited) |
+
+## PL
+
+6 base controls and 1 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `PL-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `PL-2` | L | [GOV-05](domains/governance-policy.md#gov-05), [CMP-04](domains/compliance-monitoring.md#cmp-04) | Scope and system boundary; Legal, regulatory, and contractual requirements |
+| `PL-4` | L | [AST-02](domains/asset-management.md#ast-02), [HR-02](domains/people-security.md#hr-02) | Acceptable use and return of assets; Terms, NDAs, and sanctions |
+| `PL-4(1)` | L | [AST-02](domains/asset-management.md#ast-02) | Acceptable use and return of assets |
+| `PL-8` | M | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
+| `PL-10` | L | [GOV-05](domains/governance-policy.md#gov-05) | Scope and system boundary |
+| `PL-11` | L | [GOV-05](domains/governance-policy.md#gov-05) | Scope and system boundary |
+
+## PS
+
+9 base controls and 1 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `PS-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `PS-2` | L | [HR-01](domains/people-security.md#hr-01) | Screening |
+| `PS-3` | L | [HR-01](domains/people-security.md#hr-01) | Screening |
+| `PS-4` | L | [AST-02](domains/asset-management.md#ast-02), [IAM-01](domains/identity-access.md#iam-01) | Acceptable use and return of assets; Account lifecycle (joiner, mover, leaver) |
+| `PS-4(2)` | H | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `PS-5` | L | [IAM-01](domains/identity-access.md#iam-01) | Account lifecycle (joiner, mover, leaver) |
+| `PS-6` | L | [HR-02](domains/people-security.md#hr-02) | Terms, NDAs, and sanctions |
+| `PS-7` | L | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `PS-8` | L | [HR-02](domains/people-security.md#hr-02) | Terms, NDAs, and sanctions |
+| `PS-9` | L | [GOV-02](domains/governance-policy.md#gov-02) | Roles, responsibilities, and leadership oversight |
+
+## RA
+
+6 base controls and 5 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `RA-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `RA-2` | L | [AST-03](domains/asset-management.md#ast-03) | Data classification and labeling |
+| `RA-3` | L | [RSK-01](domains/risk-management.md#rsk-01), [RSK-04](domains/risk-management.md#rsk-04), [VUL-05](domains/vulnerability-management.md#vul-05) | Risk assessment and register; Threat intelligence; Vulnerability evaluation and PAIN rating |
+| `RA-3(1)` | L | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `RA-5` | L | [VUL-01](domains/vulnerability-management.md#vul-01), [VUL-02](domains/vulnerability-management.md#vul-02), [VUL-05](domains/vulnerability-management.md#vul-05), [VUL-06](domains/vulnerability-management.md#vul-06), [VUL-07](domains/vulnerability-management.md#vul-07), [VUL-08](domains/vulnerability-management.md#vul-08), [SDL-02](domains/secure-development.md#sdl-02) | Vulnerability detection; Mitigation and remediation timelines; Vulnerability evaluation and PAIN rating; Vulnerability reporting; Known exploited vulnerabilities (KEVs); Detection and response process failures; Security testing in the pipeline |
+| `RA-5(2)` | L | [VUL-01](domains/vulnerability-management.md#vul-01) | Vulnerability detection |
+| `RA-5(4)` | H | [VUL-01](domains/vulnerability-management.md#vul-01) | Vulnerability detection |
+| `RA-5(5)` | M | [VUL-01](domains/vulnerability-management.md#vul-01) | Vulnerability detection |
+| `RA-5(11)` | L | [VUL-04](domains/vulnerability-management.md#vul-04) | Vulnerability disclosure program |
+| `RA-7` | L | [RSK-02](domains/risk-management.md#rsk-02) | Risk treatment, acceptance, and POA&M |
+| `RA-9` | M | [RSK-01](domains/risk-management.md#rsk-01) | Risk assessment and register |
+
+## SA
+
+14 base controls and 7 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `SA-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `SA-2` | L | [GOV-02](domains/governance-policy.md#gov-02) | Roles, responsibilities, and leadership oversight |
+| `SA-3` | L | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
+| `SA-4` | L | [SDL-04](domains/secure-development.md#sdl-04), [TPR-01](domains/third-party-supply-chain.md#tpr-01), [CMP-04](domains/compliance-monitoring.md#cmp-04) | Outsourced development; Vendor risk management; Legal, regulatory, and contractual requirements |
+| `SA-4(1)` | M | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SA-4(2)` | M | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SA-4(5)` | H | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SA-4(9)` | M | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SA-4(10)` | L | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SA-5` | L | [CMP-04](domains/compliance-monitoring.md#cmp-04) | Legal, regulatory, and contractual requirements |
+| `SA-8` | L | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
+| `SA-9` | L | [SDL-04](domains/secure-development.md#sdl-04), [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Outsourced development; Vendor risk management |
+| `SA-9(2)` | M | [TPR-02](domains/third-party-supply-chain.md#tpr-02) | External cloud services and interconnections |
+| `SA-10` | M | [CFG-02](domains/configuration-change.md#cfg-02) | Change management |
+| `SA-11` | M | [SDL-02](domains/secure-development.md#sdl-02), [SDL-04](domains/secure-development.md#sdl-04) | Security testing in the pipeline; Outsourced development |
+| `SA-15` | M | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
+| `SA-15(3)` | M | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
+| `SA-16` | H | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
+| `SA-17` | H | [SDL-01](domains/secure-development.md#sdl-01) | Secure SDLC and architecture |
+| `SA-21` | H | [SDL-04](domains/secure-development.md#sdl-04) | Outsourced development |
+| `SA-22` | L | [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Software supply chain |
+
+## SC
+
+20 base controls and 10 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `SC-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `SC-2` | M | [SDL-03](domains/secure-development.md#sdl-03) | Environment separation and source code access |
+| `SC-3` | H | [CFG-03](domains/configuration-change.md#cfg-03) | Least functionality and isolation |
+| `SC-4` | M | [CFG-03](domains/configuration-change.md#cfg-03) | Least functionality and isolation |
+| `SC-5` | L | [BCR-04](domains/continuity-recovery.md#bcr-04), [NET-02](domains/network-security.md#net-02) | Capacity and availability; Network services, DNS, and web filtering |
+| `SC-7` | L | [DAT-05](domains/data-protection-crypto.md#dat-05), [NET-01](domains/network-security.md#net-01) | Data loss prevention and masking; Boundary protection and segmentation |
+| `SC-7(3)` | M | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
+| `SC-7(4)` | M | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
+| `SC-7(5)` | M | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
+| `SC-7(7)` | M | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
+| `SC-7(8)` | M | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
+| `SC-7(18)` | H | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
+| `SC-7(21)` | H | [NET-01](domains/network-security.md#net-01) | Boundary protection and segmentation |
+| `SC-8` | M | [DAT-02](domains/data-protection-crypto.md#dat-02) | Encryption in transit |
+| `SC-8(1)` | M | [DAT-02](domains/data-protection-crypto.md#dat-02) | Encryption in transit |
+| `SC-10` | M | [IAM-10](domains/identity-access.md#iam-10) | System use notification and session integrity |
+| `SC-12` | L | [DAT-03](domains/data-protection-crypto.md#dat-03) | Key and certificate management |
+| `SC-12(1)` | H | [DAT-03](domains/data-protection-crypto.md#dat-03) | Key and certificate management |
+| `SC-13` | L | [DAT-01](domains/data-protection-crypto.md#dat-01), [DAT-02](domains/data-protection-crypto.md#dat-02) | Encryption at rest; Encryption in transit |
+| `SC-15` | L | [CFG-04](domains/configuration-change.md#cfg-04) | Endpoint security |
+| `SC-17` | M | [DAT-03](domains/data-protection-crypto.md#dat-03) | Key and certificate management |
+| `SC-18` | M | [SDL-05](domains/secure-development.md#sdl-05) | Input validation, error handling, and memory protection |
+| `SC-20` | L | [NET-02](domains/network-security.md#net-02) | Network services, DNS, and web filtering |
+| `SC-21` | L | [NET-02](domains/network-security.md#net-02) | Network services, DNS, and web filtering |
+| `SC-22` | L | [NET-02](domains/network-security.md#net-02) | Network services, DNS, and web filtering |
+| `SC-23` | M | [IAM-10](domains/identity-access.md#iam-10) | System use notification and session integrity |
+| `SC-24` | H | [BCR-04](domains/continuity-recovery.md#bcr-04) | Capacity and availability |
+| `SC-28` | M | [CFG-04](domains/configuration-change.md#cfg-04), [DAT-01](domains/data-protection-crypto.md#dat-01) | Endpoint security; Encryption at rest |
+| `SC-28(1)` | M | [DAT-01](domains/data-protection-crypto.md#dat-01) | Encryption at rest |
+| `SC-39` | L | [CFG-03](domains/configuration-change.md#cfg-03) | Least functionality and isolation |
+
+## SI
+
+12 base controls and 16 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `SI-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `SI-2` | L | [VUL-02](domains/vulnerability-management.md#vul-02), [VUL-05](domains/vulnerability-management.md#vul-05), [VUL-07](domains/vulnerability-management.md#vul-07) | Mitigation and remediation timelines; Vulnerability evaluation and PAIN rating; Known exploited vulnerabilities (KEVs) |
+| `SI-2(2)` | M | [VUL-02](domains/vulnerability-management.md#vul-02) | Mitigation and remediation timelines |
+| `SI-3` | L | [CFG-04](domains/configuration-change.md#cfg-04) | Endpoint security |
+| `SI-4` | L | [IAM-08](domains/identity-access.md#iam-08), [VUL-08](domains/vulnerability-management.md#vul-08), [LOG-02](domains/logging-monitoring.md#log-02) | Suspicious account activity; Detection and response process failures; Central monitoring (SIEM) and log review |
+| `SI-4(2)` | M | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `SI-4(4)` | M | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `SI-4(5)` | M | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `SI-4(10)` | H | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `SI-4(12)` | H | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `SI-4(14)` | H | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `SI-4(20)` | H | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `SI-4(22)` | H | [LOG-02](domains/logging-monitoring.md#log-02) | Central monitoring (SIEM) and log review |
+| `SI-5` | L | [GOV-04](domains/governance-policy.md#gov-04), [RSK-04](domains/risk-management.md#rsk-04), [VUL-07](domains/vulnerability-management.md#vul-07) | Authorities and special interest groups; Threat intelligence; Known exploited vulnerabilities (KEVs) |
+| `SI-5(1)` | H | [RSK-04](domains/risk-management.md#rsk-04) | Threat intelligence |
+| `SI-6` | H | [VUL-08](domains/vulnerability-management.md#vul-08) | Detection and response process failures |
+| `SI-7` | M | [SDL-02](domains/secure-development.md#sdl-02) | Security testing in the pipeline |
+| `SI-7(1)` | M | [SDL-02](domains/secure-development.md#sdl-02) | Security testing in the pipeline |
+| `SI-7(2)` | H | [SDL-02](domains/secure-development.md#sdl-02) | Security testing in the pipeline |
+| `SI-7(5)` | H | [SDL-02](domains/secure-development.md#sdl-02) | Security testing in the pipeline |
+| `SI-7(7)` | M | [SDL-02](domains/secure-development.md#sdl-02) | Security testing in the pipeline |
+| `SI-7(15)` | H | [SDL-02](domains/secure-development.md#sdl-02) | Security testing in the pipeline |
+| `SI-8` | M | [NET-02](domains/network-security.md#net-02) | Network services, DNS, and web filtering |
+| `SI-8(2)` | M | [NET-02](domains/network-security.md#net-02) | Network services, DNS, and web filtering |
+| `SI-10` | M | [SDL-05](domains/secure-development.md#sdl-05) | Input validation, error handling, and memory protection |
+| `SI-11` | M | [SDL-05](domains/secure-development.md#sdl-05) | Input validation, error handling, and memory protection |
+| `SI-12` | L | [DAT-04](domains/data-protection-crypto.md#dat-04) | Retention, deletion, and records |
+| `SI-16` | M | [SDL-05](domains/secure-development.md#sdl-05) | Input validation, error handling, and memory protection |
+
+## SR
+
+10 base controls and 4 enhancements in the High baseline.
+
+| NIST control | Baseline | Unified controls | Control names |
+|---|---|---|---|
+| `SR-1` | L | [GOV-01](domains/governance-policy.md#gov-01) | Information security policy set |
+| `SR-2` | L | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SR-2(1)` | L | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SR-3` | L | [TPR-01](domains/third-party-supply-chain.md#tpr-01), [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Vendor risk management; Software supply chain |
+| `SR-5` | L | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SR-6` | M | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SR-8` | L | [TPR-01](domains/third-party-supply-chain.md#tpr-01) | Vendor risk management |
+| `SR-9` | H | [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Software supply chain |
+| `SR-9(1)` | H | [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Software supply chain |
+| `SR-10` | L | [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Software supply chain |
+| `SR-11` | L | [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Software supply chain |
+| `SR-11(1)` | L | [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Software supply chain |
+| `SR-11(2)` | L | [TPR-03](domains/third-party-supply-chain.md#tpr-03) | Software supply chain |
+| `SR-12` | L | [AST-04](domains/asset-management.md#ast-04) | Media protection and disposal |
 
 ## Other NIST references
 
-Notes from the control map that name a family or a scoping decision rather than a single control ID.
+Notes from the control map that name a family or a scoping decision rather than a single control ID. `scripts/validate.py` expands GOV-01's "-1 control of every family" when it checks coverage.
 
 | Reference | Unified controls |
 |---|---|

@@ -15,7 +15,7 @@ PII is identified, processed lawfully, covered by privacy impact assessments, an
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | PT family, RA-8 (NIST privacy baseline, outside FedRAMP security baselines) |
-| Baseline | Privacy baseline |
+| Baseline (NIST 800-53B) | Privacy baseline |
 | ISO 27001:2022 | A.5.34 |
 | SOC 2 TSC | P1 through P8 (if Privacy is in scope), C1.1 |
 | FedRAMP VDR / VER | — |

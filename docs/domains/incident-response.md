@@ -14,8 +14,8 @@ An approved IR plan names roles, is tested at least annually, and responders are
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | IR-1, IR-2, IR-3, IR-8 |
-| Baseline | L/M/H (IR-3 M/H) |
+| NIST 800-53 Rev 5 | IR-1, IR-2, IR-3, IR-8, IR-2(1), IR-2(2), IR-3(2) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: IR-3, IR-3(2); H only: IR-2(1), IR-2(2) |
 | ISO 27001:2022 | A.5.24 |
 | SOC 2 TSC | CC7.3, CC7.4 |
 | FedRAMP VDR / VER | — |
@@ -33,8 +33,8 @@ Events are triaged, contained, and resolved. Incidents are reported to CISA, the
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | IR-4, IR-5, IR-6, IR-7 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | IR-4, IR-5, IR-6, IR-7, IR-4(1), IR-4(4), IR-4(11), IR-5(1), IR-6(1), IR-6(3), IR-7(1) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: IR-4(1), IR-6(1), IR-6(3), IR-7(1); H only: IR-4(4), IR-4(11), IR-5(1) |
 | ISO 27001:2022 | A.5.25, A.5.26, A.5.28, A.6.8 |
 | SOC 2 TSC | CC7.3, CC7.4, CC7.5, CC2.3 |
 | FedRAMP VDR / VER | VER-TFR-IRI, VER-TFR-NRI |
@@ -53,7 +53,7 @@ After-action reports are written for incidents, and patterns across incidents ar
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | IR-4, IR-8 |
-| Baseline | L/M/H |
+| Baseline (NIST 800-53B) | L/M/H |
 | ISO 27001:2022 | A.5.27 |
 | SOC 2 TSC | CC7.5, CC4.2 |
 | FedRAMP VDR / VER | — |

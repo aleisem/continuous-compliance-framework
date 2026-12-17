@@ -14,8 +14,8 @@ Networks are segmented and deny by default, and the FedRAMP boundary is isolated
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SC-7, SC-7(5), AC-4 |
-| Baseline | L/M/H (enhancement M/H) |
+| NIST 800-53 Rev 5 | SC-7, SC-7(5), AC-4, CA-9, AC-4(4), SC-7(3), SC-7(4), SC-7(7), SC-7(8), SC-7(18), SC-7(21) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SC-7(5), AC-4, SC-7(3), SC-7(4), SC-7(7), SC-7(8); H only: AC-4(4), SC-7(18), SC-7(21) |
 | ISO 27001:2022 | A.8.20, A.8.22 |
 | SOC 2 TSC | CC6.6 |
 | FedRAMP VDR / VER | VDR-CSO-DFR |
@@ -33,8 +33,8 @@ DNS, web filtering, and network services are secured and monitored.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SC-20, SC-21, SC-22, SC-5 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | SC-20, SC-21, SC-22, SC-5, SI-8, SI-8(2) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SI-8, SI-8(2) |
 | ISO 27001:2022 | A.8.21, A.8.23 |
 | SOC 2 TSC | CC6.6 |
 | FedRAMP VDR / VER | — |

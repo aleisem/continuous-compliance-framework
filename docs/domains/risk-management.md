@@ -14,8 +14,8 @@ Risks to in-scope systems are assessed at least annually and on significant chan
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | RA-3, PM-9, PM-28 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | RA-3, RA-9, PM-9, PM-28 |
+| Baseline (NIST 800-53B) | L/M/H; M/H: RA-9; Program (PM) |
 | ISO 27001:2022 | Cl. 6.1.2, Cl. 8.2 |
 | SOC 2 TSC | CC3.1, CC3.2, CC3.4, CC9.1 |
 | FedRAMP VDR / VER | — |
@@ -34,7 +34,7 @@ Risks are treated, transferred, accepted, or avoided with owner sign-off. Open w
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | CA-5, PM-4, RA-7 |
-| Baseline | L/M/H |
+| Baseline (NIST 800-53B) | L/M/H; Program (PM) |
 | ISO 27001:2022 | Cl. 6.1.3, Cl. 8.3 (Statement of Applicability) |
 | SOC 2 TSC | CC3.2, CC4.2, CC5.1 |
 | FedRAMP VDR / VER | VER-RPT-AVI, VER-TFR-MAV, VER-AGM-MAP |
@@ -53,7 +53,7 @@ The risk assessment explicitly considers fraud, including management override an
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | No direct control (cover in RA-3 scope) |
-| Baseline | — |
+| Baseline (NIST 800-53B) | — |
 | ISO 27001:2022 | No direct control (cover in Cl. 6.1.2) |
 | SOC 2 TSC | CC3.3 |
 | FedRAMP VDR / VER | — |
@@ -71,8 +71,8 @@ Threat intelligence is collected and used to prioritize vulnerabilities and tune
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SI-5, PM-16, RA-3 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | SI-5, PM-16, RA-3, SI-5(1) |
+| Baseline (NIST 800-53B) | L/M/H; H only: SI-5(1); Program (PM) |
 | ISO 27001:2022 | A.5.7 |
 | SOC 2 TSC | CC3.2, CC7.1 |
 | FedRAMP VDR / VER | VDR-TFR-KEV, VER-EVA-EFA |

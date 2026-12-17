@@ -14,8 +14,8 @@ Data center controls are inherited from the IaaS provider and checked through it
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | PE-2, PE-3, PE-6, PE-8, PE-13, PE-14 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | PE-2, PE-3, PE-4, PE-5, PE-6, PE-8, PE-9, PE-10, PE-11, PE-12, PE-13, PE-14, PE-15, PE-16, PE-17, PE-18, PE-3(1), PE-6(1), PE-6(4), PE-8(1), PE-11(1), PE-13(1), PE-13(2), PE-15(1) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: PE-4, PE-5, PE-9, PE-10, PE-11, PE-17, PE-6(1), PE-13(1); H only: PE-18, PE-3(1), PE-6(4), PE-8(1), PE-11(1), PE-13(2), PE-15(1) |
 | ISO 27001:2022 | A.7.1 through A.7.14 |
 | SOC 2 TSC | CC6.4, A1.2 |
 | FedRAMP VDR / VER | — |

@@ -14,8 +14,8 @@ A BC/DR plan defines RTO and RPO, roles, alternate sites, and recovery steps, an
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | CP-1, CP-2, CP-6, CP-7, CP-10 |
-| Baseline | L/M/H (CP-6, CP-7 M/H) |
+| NIST 800-53 Rev 5 | CP-1, CP-2, CP-6, CP-7, CP-8, CP-10, CP-2(1), CP-2(3), CP-2(5), CP-2(8), CP-6(1), CP-6(2), CP-6(3), CP-7(1), CP-7(2), CP-7(3), CP-7(4), CP-8(1), CP-8(2), CP-8(3), CP-8(4), CP-10(2), CP-10(4) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: CP-6, CP-7, CP-8, CP-2(1), CP-2(3), CP-2(8), CP-6(1), CP-6(3), CP-7(1), CP-7(2), CP-7(3), CP-8(1), CP-8(2), CP-10(2); H only: CP-2(5), CP-6(2), CP-7(4), CP-8(3), CP-8(4), CP-10(4) |
 | ISO 27001:2022 | A.5.29, A.5.30, A.8.14 |
 | SOC 2 TSC | CC7.5, CC9.1, A1.2 |
 | FedRAMP VDR / VER | — |
@@ -33,8 +33,8 @@ Backups are encrypted, immutable, matched to RPO, and restore-tested.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | CP-9, CP-9(1) |
-| Baseline | L/M/H (CP-9(1) M/H) |
+| NIST 800-53 Rev 5 | CP-9, CP-9(1), CP-9(2), CP-9(3), CP-9(5), CP-9(8) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: CP-9(1), CP-9(8); H only: CP-9(2), CP-9(3), CP-9(5) |
 | ISO 27001:2022 | A.8.13 |
 | SOC 2 TSC | A1.2, A1.3 |
 | FedRAMP VDR / VER | — |
@@ -52,8 +52,8 @@ DR is exercised at least annually and results drive plan updates.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | CP-4 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | CP-3, CP-4, CP-3(1), CP-4(1), CP-4(2) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: CP-4(1); H only: CP-3(1), CP-4(2) |
 | ISO 27001:2022 | A.5.30 |
 | SOC 2 TSC | A1.3 |
 | FedRAMP VDR / VER | — |
@@ -71,8 +71,8 @@ Capacity is monitored and the architecture is built for availability and DoS res
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SC-5, AU-4, CP-2(2) |
-| Baseline | L/M/H (CP-2(2) M/H) |
+| NIST 800-53 Rev 5 | SC-5, SC-24, AU-4, CP-2(2) |
+| Baseline (NIST 800-53B) | L/M/H; H only: SC-24, CP-2(2) |
 | ISO 27001:2022 | A.8.6, A.8.14 |
 | SOC 2 TSC | A1.1 |
 | FedRAMP VDR / VER | — |

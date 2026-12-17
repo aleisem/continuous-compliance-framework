@@ -14,8 +14,8 @@ Monthly scans, POA&M, and inventory go to agencies, and control health is measur
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | CA-7, CA-5, PM-31 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | CA-7, CA-5, PM-31, CA-7(1), CA-7(4) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: CA-7(1); Program (PM) |
 | ISO 27001:2022 | Cl. 9.1, A.5.36 |
 | SOC 2 TSC | CC4.1, CC4.2, CC2.1 |
 | FedRAMP VDR / VER | VER-RPT-PER, VER-TFR-MHR |
@@ -33,8 +33,8 @@ Annual 3PAO assessment, SOC 2 Type II audit period, ISO surveillance and recerti
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | CA-2, CA-2(1), CA-6 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | CA-2, CA-2(1), CA-6, CA-2(2) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: CA-2(1); H only: CA-2(2) |
 | ISO 27001:2022 | A.5.35, A.8.34, Cl. 9.2 |
 | SOC 2 TSC | CC4.1 |
 | FedRAMP VDR / VER | — |
@@ -53,7 +53,7 @@ Leadership reviews program performance, and nonconformities get root cause and c
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | PM-6, PM-14, CA-5 |
-| Baseline | Program |
+| Baseline (NIST 800-53B) | L/M/H; Program (PM) |
 | ISO 27001:2022 | Cl. 9.3, Cl. 10.1, Cl. 10.2 |
 | SOC 2 TSC | CC1.2, CC4.2 |
 | FedRAMP VDR / VER | — |
@@ -71,8 +71,8 @@ Applicable laws, contracts, and IP obligations are identified and tracked, and t
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | PL-2, SA-4, CM-10 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | PL-2, SA-4, SA-5, CM-10 |
+| Baseline (NIST 800-53B) | L/M/H |
 | ISO 27001:2022 | A.5.31, A.5.32, Cl. 4.2 |
 | SOC 2 TSC | CC2.3, CC3.1 |
 | FedRAMP VDR / VER | — |

@@ -26,20 +26,20 @@ All 38 criteria in the Security, Availability, and Confidentiality categories of
 | `CC5.1` | 2 | [GOV-03](domains/governance-policy.md#gov-03), [RSK-02](domains/risk-management.md#rsk-02) |
 | `CC5.2` | 3 | [CFG-01](domains/configuration-change.md#cfg-01), [CFG-03](domains/configuration-change.md#cfg-03), [SDL-01](domains/secure-development.md#sdl-01) |
 | `CC5.3` | 1 | [GOV-01](domains/governance-policy.md#gov-01) |
-| `CC6.1` | 9 | [AST-01](domains/asset-management.md#ast-01), [IAM-03](domains/identity-access.md#iam-03), [IAM-04](domains/identity-access.md#iam-04), [IAM-05](domains/identity-access.md#iam-05), [IAM-06](domains/identity-access.md#iam-06), [IAM-07](domains/identity-access.md#iam-07), [DAT-01](domains/data-protection-crypto.md#dat-01), [DAT-03](domains/data-protection-crypto.md#dat-03), [SDL-03](domains/secure-development.md#sdl-03) |
-| `CC6.2` | 2 | [IAM-01](domains/identity-access.md#iam-01), [IAM-02](domains/identity-access.md#iam-02) |
+| `CC6.1` | 12 | [AST-01](domains/asset-management.md#ast-01), [IAM-03](domains/identity-access.md#iam-03), [IAM-04](domains/identity-access.md#iam-04), [IAM-05](domains/identity-access.md#iam-05), [IAM-06](domains/identity-access.md#iam-06), [IAM-07](domains/identity-access.md#iam-07), [IAM-09](domains/identity-access.md#iam-09), [IAM-10](domains/identity-access.md#iam-10), [DAT-01](domains/data-protection-crypto.md#dat-01), [DAT-03](domains/data-protection-crypto.md#dat-03), [SDL-03](domains/secure-development.md#sdl-03), [MNT-02](domains/maintenance.md#mnt-02) |
+| `CC6.2` | 3 | [IAM-01](domains/identity-access.md#iam-01), [IAM-02](domains/identity-access.md#iam-02), [IAM-09](domains/identity-access.md#iam-09) |
 | `CC6.3` | 5 | [GOV-03](domains/governance-policy.md#gov-03), [IAM-01](domains/identity-access.md#iam-01), [IAM-02](domains/identity-access.md#iam-02), [IAM-03](domains/identity-access.md#iam-03), [IAM-04](domains/identity-access.md#iam-04) |
 | `CC6.4` | 1 | [PHY-01](domains/physical-security.md#phy-01) |
 | `CC6.5` | 1 | [AST-04](domains/asset-management.md#ast-04) |
-| `CC6.6` | 3 | [IAM-07](domains/identity-access.md#iam-07), [NET-01](domains/network-security.md#net-01), [NET-02](domains/network-security.md#net-02) |
+| `CC6.6` | 4 | [IAM-07](domains/identity-access.md#iam-07), [NET-01](domains/network-security.md#net-01), [NET-02](domains/network-security.md#net-02), [MNT-02](domains/maintenance.md#mnt-02) |
 | `CC6.7` | 3 | [CFG-04](domains/configuration-change.md#cfg-04), [DAT-02](domains/data-protection-crypto.md#dat-02), [DAT-05](domains/data-protection-crypto.md#dat-05) |
 | `CC6.8` | 2 | [CFG-03](domains/configuration-change.md#cfg-03), [CFG-04](domains/configuration-change.md#cfg-04) |
-| `CC7.1` | 10 | [RSK-04](domains/risk-management.md#rsk-04), [CFG-01](domains/configuration-change.md#cfg-01), [VUL-01](domains/vulnerability-management.md#vul-01), [VUL-02](domains/vulnerability-management.md#vul-02), [VUL-03](domains/vulnerability-management.md#vul-03), [VUL-05](domains/vulnerability-management.md#vul-05), [VUL-07](domains/vulnerability-management.md#vul-07), [VUL-08](domains/vulnerability-management.md#vul-08), [SDL-02](domains/secure-development.md#sdl-02), [TPR-03](domains/third-party-supply-chain.md#tpr-03) |
+| `CC7.1` | 11 | [RSK-04](domains/risk-management.md#rsk-04), [CFG-01](domains/configuration-change.md#cfg-01), [VUL-01](domains/vulnerability-management.md#vul-01), [VUL-02](domains/vulnerability-management.md#vul-02), [VUL-03](domains/vulnerability-management.md#vul-03), [VUL-05](domains/vulnerability-management.md#vul-05), [VUL-07](domains/vulnerability-management.md#vul-07), [VUL-08](domains/vulnerability-management.md#vul-08), [SDL-02](domains/secure-development.md#sdl-02), [SDL-05](domains/secure-development.md#sdl-05), [TPR-03](domains/third-party-supply-chain.md#tpr-03) |
 | `CC7.2` | 4 | [IAM-08](domains/identity-access.md#iam-08), [LOG-01](domains/logging-monitoring.md#log-01), [LOG-02](domains/logging-monitoring.md#log-02), [LOG-03](domains/logging-monitoring.md#log-03) |
 | `CC7.3` | 3 | [LOG-02](domains/logging-monitoring.md#log-02), [IR-01](domains/incident-response.md#ir-01), [IR-02](domains/incident-response.md#ir-02) |
 | `CC7.4` | 2 | [IR-01](domains/incident-response.md#ir-01), [IR-02](domains/incident-response.md#ir-02) |
 | `CC7.5` | 3 | [IR-02](domains/incident-response.md#ir-02), [IR-03](domains/incident-response.md#ir-03), [BCR-01](domains/continuity-recovery.md#bcr-01) |
-| `CC8.1` | 4 | [CFG-02](domains/configuration-change.md#cfg-02), [SDL-01](domains/secure-development.md#sdl-01), [SDL-02](domains/secure-development.md#sdl-02), [SDL-03](domains/secure-development.md#sdl-03) |
+| `CC8.1` | 6 | [CFG-02](domains/configuration-change.md#cfg-02), [SDL-01](domains/secure-development.md#sdl-01), [SDL-02](domains/secure-development.md#sdl-02), [SDL-03](domains/secure-development.md#sdl-03), [SDL-05](domains/secure-development.md#sdl-05), [MNT-01](domains/maintenance.md#mnt-01) |
 | `CC9.1` | 2 | [RSK-01](domains/risk-management.md#rsk-01), [BCR-01](domains/continuity-recovery.md#bcr-01) |
 | `CC9.2` | 4 | [SDL-04](domains/secure-development.md#sdl-04), [TPR-01](domains/third-party-supply-chain.md#tpr-01), [TPR-02](domains/third-party-supply-chain.md#tpr-02), [TPR-03](domains/third-party-supply-chain.md#tpr-03) |
 
@@ -48,7 +48,7 @@ All 38 criteria in the Security, Availability, and Confidentiality categories of
 | Criterion | Mappings | Unified controls |
 |---|---|---|
 | `A1.1` | 1 | [BCR-04](domains/continuity-recovery.md#bcr-04) |
-| `A1.2` | 3 | [BCR-01](domains/continuity-recovery.md#bcr-01), [BCR-02](domains/continuity-recovery.md#bcr-02), [PHY-01](domains/physical-security.md#phy-01) |
+| `A1.2` | 4 | [BCR-01](domains/continuity-recovery.md#bcr-01), [BCR-02](domains/continuity-recovery.md#bcr-02), [PHY-01](domains/physical-security.md#phy-01), [MNT-01](domains/maintenance.md#mnt-01) |
 | `A1.3` | 2 | [BCR-02](domains/continuity-recovery.md#bcr-02), [BCR-03](domains/continuity-recovery.md#bcr-03) |
 
 ## Confidentiality

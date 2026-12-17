@@ -15,7 +15,7 @@ Federal and customer data at rest is encrypted with FIPS 140 validated modules.
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | SC-28, SC-28(1), SC-13 |
-| Baseline | M/H (SC-13 L/M/H) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SC-28, SC-28(1) |
 | ISO 27001:2022 | A.8.24 |
 | SOC 2 TSC | CC6.1 |
 | FedRAMP VDR / VER | — |
@@ -34,7 +34,7 @@ Data in transit uses TLS 1.2 or higher with FIPS validated modules.
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | SC-8, SC-8(1), SC-13 |
-| Baseline | M/H |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SC-8, SC-8(1) |
 | ISO 27001:2022 | A.5.14, A.8.24 |
 | SOC 2 TSC | CC6.7 |
 | FedRAMP VDR / VER | — |
@@ -52,8 +52,8 @@ Keys and certificates are generated, stored, rotated, and revoked per policy.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SC-12, SC-17 |
-| Baseline | L/M/H (SC-17 M/H) |
+| NIST 800-53 Rev 5 | SC-12, SC-17, SC-12(1) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SC-17; H only: SC-12(1) |
 | ISO 27001:2022 | A.8.24 |
 | SOC 2 TSC | CC6.1 |
 | FedRAMP VDR / VER | — |
@@ -72,7 +72,7 @@ Data and records are kept as long as required and then securely deleted.
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | SI-12, MP-6, AU-11 |
-| Baseline | L/M/H |
+| Baseline (NIST 800-53B) | L/M/H |
 | ISO 27001:2022 | A.5.33, A.8.10 |
 | SOC 2 TSC | C1.2 |
 | FedRAMP VDR / VER | — |
@@ -91,7 +91,7 @@ Data leaving the boundary is monitored and restricted, and non-production uses m
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | AC-4, SC-7 |
-| Baseline | M/H (SC-7 L/M/H) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AC-4 |
 | ISO 27001:2022 | A.8.11, A.8.12, A.8.33 |
 | SOC 2 TSC | CC6.7, C1.1 |
 | FedRAMP VDR / VER | — |

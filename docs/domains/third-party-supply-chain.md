@@ -14,8 +14,8 @@ Vendors are risk-tiered, assessed before onboarding and on a cycle, and contract
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SA-9, SR-2, SR-3, SR-6 |
-| Baseline | L/M/H (SR-6 M/H) |
+| NIST 800-53 Rev 5 | SA-9, SR-2, SR-3, SR-5, SR-6, SR-8, PS-7, RA-3(1), SA-4, SA-4(1), SA-4(2), SA-4(5), SA-4(9), SA-4(10), SR-2(1) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SR-6, SA-4(1), SA-4(2), SA-4(9); H only: SA-4(5) |
 | ISO 27001:2022 | A.5.19, A.5.20, A.5.22 |
 | SOC 2 TSC | CC9.2 |
 | FedRAMP VDR / VER | — |
@@ -33,8 +33,8 @@ External services used inside the boundary are FedRAMP authorized or risk-accept
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SA-9(2), CA-3, AC-20 |
-| Baseline | L/M/H (SA-9(2) M/H) |
+| NIST 800-53 Rev 5 | SA-9(2), CA-3, AC-20, AC-20(1), AC-20(2), CA-3(6) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SA-9(2), AC-20(1), AC-20(2); H only: CA-3(6) |
 | ISO 27001:2022 | A.5.23 |
 | SOC 2 TSC | CC9.2 |
 | FedRAMP VDR / VER | — |
@@ -52,8 +52,8 @@ SBOMs are generated, components are verified, and unsupported components are rep
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SR-3, SR-11, SA-22, CM-8 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | SR-3, SR-9, SR-10, SR-11, SA-22, CM-8, SR-9(1), SR-11(1), SR-11(2) |
+| Baseline (NIST 800-53B) | L/M/H; H only: SR-9, SR-9(1) |
 | ISO 27001:2022 | A.5.21 |
 | SOC 2 TSC | CC7.1, CC9.2 |
 | FedRAMP VDR / VER | VDR-CSO-DET |

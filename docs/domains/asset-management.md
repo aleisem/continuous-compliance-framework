@@ -14,8 +14,8 @@ A complete inventory of hardware, software, cloud resources, and data stores ins
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | CM-8, PM-5 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | CM-8, CM-12, PM-5, CM-8(1), CM-8(2), CM-8(3), CM-8(4), CM-12(1) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: CM-12, CM-8(1), CM-8(3), CM-12(1); H only: CM-8(2), CM-8(4); Program (PM) |
 | ISO 27001:2022 | A.5.9 |
 | SOC 2 TSC | CC6.1, CC2.1 |
 | FedRAMP VDR / VER | VDR-CSO-DET, VDR-TFR-PCD |
@@ -33,8 +33,8 @@ Users sign rules of behavior, and assets are returned when people leave.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | PL-4, PS-4 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | PL-4, PS-4, PL-4(1) |
+| Baseline (NIST 800-53B) | L/M/H |
 | ISO 27001:2022 | A.5.10, A.5.11 |
 | SOC 2 TSC | CC1.1, CC2.2 |
 | FedRAMP VDR / VER | — |
@@ -53,7 +53,7 @@ Information, including federal data in the boundary, is classified by sensitivit
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | RA-2, MP-3 |
-| Baseline | L/M/H (MP-3 M/H) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: MP-3 |
 | ISO 27001:2022 | A.5.12, A.5.13 |
 | SOC 2 TSC | C1.1 |
 | FedRAMP VDR / VER | — |
@@ -65,14 +65,14 @@ Information, including federal data in the boundary, is classified by sensitivit
 
 <a id="ast-04"></a>
 
-## AST-04 Media sanitization and disposal
+## AST-04 Media protection and disposal
 
-Media and equipment are sanitized or destroyed before disposal or reuse.
+Media is access-restricted, marked, stored and transported securely, limited to approved types, and sanitized or destroyed before disposal or reuse.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | MP-6, SR-12 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | MP-2, MP-4, MP-5, MP-6, MP-7, SR-12, MP-6(1), MP-6(2), MP-6(3) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: MP-4, MP-5; H only: MP-6(1), MP-6(2), MP-6(3) |
 | ISO 27001:2022 | A.7.10, A.7.14, A.8.10 |
 | SOC 2 TSC | CC6.5, C1.2 |
 | FedRAMP VDR / VER | — |

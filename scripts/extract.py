@@ -1,10 +1,15 @@
 """Extract the unified control framework workbook into data/.
 
-Reads the source .xlsx (not committed; it contains private working notes) and
-writes the Control map tab plus the four tables on the VDR & VER rules tab to
-CSV and JSON under data/. The import is re-runnable and does not rewrite any
-mapping: cell text is copied exactly, and the only transformation is splitting
-comma-separated mapping cells into arrays in the JSON output.
+The framework is maintained in a working spreadsheet that also holds personal
+notes, so that file isn't published. Everything that makes up the framework is
+in the repository: the data in data/, and dist/unified-control-framework.xlsx,
+a complete workbook rebuilt from that data.
+
+This script reads the working spreadsheet and writes the Control map tab plus
+the four tables on the VDR & VER rules tab to CSV and JSON under data/. The
+import is re-runnable and does not rewrite any mapping: cell text is copied
+exactly, and the only transformation is splitting comma-separated mapping cells
+into arrays in the JSON output.
 
 Usage:
     python scripts/extract.py [path/to/workbook.xlsx]
@@ -33,7 +38,7 @@ CONTROL_FIELDS = {
     "Control": "control",
     "Control statement": "control_statement",
     "NIST 800-53 Rev 5 (FedRAMP)": "nist_800_53",
-    "Baseline": "baseline",
+    "Baseline (NIST 800-53B)": "baseline",
     "ISO 27001:2022": "iso_27001",
     "SOC 2 TSC": "soc2_tsc",
     "FedRAMP VDR / VER rules": "vdr_ver_rules",

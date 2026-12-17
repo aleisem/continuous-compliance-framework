@@ -15,7 +15,7 @@ Background checks are done before access, matched to position risk.
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | PS-2, PS-3 |
-| Baseline | L/M/H |
+| Baseline (NIST 800-53B) | L/M/H |
 | ISO 27001:2022 | A.6.1 |
 | SOC 2 TSC | CC1.4 |
 | FedRAMP VDR / VER | — |
@@ -34,7 +34,7 @@ Employment terms include security duties, NDAs are signed, and a sanctions proce
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | PS-6, PS-8, PL-4 |
-| Baseline | L/M/H |
+| Baseline (NIST 800-53B) | L/M/H |
 | ISO 27001:2022 | A.6.2, A.6.4, A.6.6 |
 | SOC 2 TSC | CC1.1, CC1.5 |
 | FedRAMP VDR / VER | — |
@@ -52,8 +52,8 @@ Staff complete awareness training yearly with phishing tests; privileged users a
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | AT-2, AT-2(2), AT-3, AT-4 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | AT-2, AT-2(2), AT-3, AT-4, AT-2(3) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AT-2(3) |
 | ISO 27001:2022 | A.6.3 |
 | SOC 2 TSC | CC1.4, CC2.2 |
 | FedRAMP VDR / VER | — |

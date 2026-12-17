@@ -9,7 +9,7 @@
       "PM-1",
       "and the -1 control of every family"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; Program (PM)",
     "iso_27001": [
       "A.5.1",
       "A.5.37"
@@ -34,9 +34,11 @@
     "nist_800_53": [
       "PM-2",
       "PM-10",
-      "PM-29"
+      "PM-29",
+      "PS-9",
+      "SA-2"
     ],
-    "baseline": "Program",
+    "baseline": "L/M/H; Program (PM)",
     "iso_27001": [
       "A.5.2",
       "A.5.4",
@@ -88,7 +90,7 @@
       "SI-5",
       "PM-15"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; Program (PM)",
     "iso_27001": [
       "A.5.5",
       "A.5.6"
@@ -110,6 +112,8 @@
     "control_statement": "One documented boundary aligns the FedRAMP authorization boundary, the ISO ISMS scope, and the SOC 2 system description.",
     "nist_800_53": [
       "PL-2",
+      "PL-10",
+      "PL-11",
       "CA-3",
       "CM-8"
     ],
@@ -138,10 +142,11 @@
     "control_statement": "Risks to in-scope systems are assessed at least annually and on significant change, and kept in a risk register with owners.",
     "nist_800_53": [
       "RA-3",
+      "RA-9",
       "PM-9",
       "PM-28"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: RA-9; Program (PM)",
     "iso_27001": [
       "Cl. 6.1.2",
       "Cl. 8.2"
@@ -169,7 +174,7 @@
       "PM-4",
       "RA-7"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; Program (PM)",
     "iso_27001": [
       "Cl. 6.1.3",
       "Cl. 8.3 (Statement of Applicability)"
@@ -220,9 +225,10 @@
     "nist_800_53": [
       "SI-5",
       "PM-16",
-      "RA-3"
+      "RA-3",
+      "SI-5(1)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; H only: SI-5(1); Program (PM)",
     "iso_27001": [
       "A.5.7"
     ],
@@ -247,9 +253,15 @@
     "control_statement": "A complete inventory of hardware, software, cloud resources, and data stores inside the boundary is kept current.",
     "nist_800_53": [
       "CM-8",
-      "PM-5"
+      "CM-12",
+      "PM-5",
+      "CM-8(1)",
+      "CM-8(2)",
+      "CM-8(3)",
+      "CM-8(4)",
+      "CM-12(1)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: CM-12, CM-8(1), CM-8(3), CM-12(1); H only: CM-8(2), CM-8(4); Program (PM)",
     "iso_27001": [
       "A.5.9"
     ],
@@ -274,7 +286,8 @@
     "control_statement": "Users sign rules of behavior, and assets are returned when people leave.",
     "nist_800_53": [
       "PL-4",
-      "PS-4"
+      "PS-4",
+      "PL-4(1)"
     ],
     "baseline": "L/M/H",
     "iso_27001": [
@@ -301,7 +314,7 @@
       "RA-2",
       "MP-3"
     ],
-    "baseline": "L/M/H (MP-3 M/H)",
+    "baseline": "L/M/H; M/H: MP-3",
     "iso_27001": [
       "A.5.12",
       "A.5.13"
@@ -319,13 +332,20 @@
   {
     "id": "AST-04",
     "domain": "Asset Management",
-    "control": "Media sanitization and disposal",
-    "control_statement": "Media and equipment are sanitized or destroyed before disposal or reuse.",
+    "control": "Media protection and disposal",
+    "control_statement": "Media is access-restricted, marked, stored and transported securely, limited to approved types, and sanitized or destroyed before disposal or reuse.",
     "nist_800_53": [
+      "MP-2",
+      "MP-4",
+      "MP-5",
       "MP-6",
-      "SR-12"
+      "MP-7",
+      "SR-12",
+      "MP-6(1)",
+      "MP-6(2)",
+      "MP-6(3)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: MP-4, MP-5; H only: MP-6(1), MP-6(2), MP-6(3)",
     "iso_27001": [
       "A.7.10",
       "A.7.14",
@@ -351,10 +371,20 @@
       "AC-2",
       "AC-2(1)",
       "AC-2(3)",
+      "IA-4",
+      "IA-12",
       "PS-4",
-      "PS-5"
+      "PS-5",
+      "AC-2(2)",
+      "AC-2(4)",
+      "IA-4(4)",
+      "IA-12(2)",
+      "IA-12(3)",
+      "IA-12(4)",
+      "IA-12(5)",
+      "PS-4(2)"
     ],
-    "baseline": "L/M/H (enhancements M/H)",
+    "baseline": "L/M/H; M/H: AC-2(1), AC-2(3), IA-12, AC-2(2), AC-2(4), IA-4(4), IA-12(2), IA-12(3), IA-12(5); H only: IA-12(4), PS-4(2)",
     "iso_27001": [
       "A.5.16",
       "A.5.18",
@@ -380,7 +410,7 @@
       "AC-2",
       "AC-6(7)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: AC-6(7)",
     "iso_27001": [
       "A.5.18"
     ],
@@ -404,9 +434,10 @@
       "AC-3",
       "AC-6",
       "AC-6(1)",
-      "AC-6(5)"
+      "AC-6(5)",
+      "AC-2(11)"
     ],
-    "baseline": "L/M/H (AC-6 M/H)",
+    "baseline": "L/M/H; M/H: AC-6, AC-6(1), AC-6(5); H only: AC-2(11)",
     "iso_27001": [
       "A.5.15",
       "A.8.3"
@@ -431,9 +462,11 @@
       "AC-2(7)",
       "AC-6(2)",
       "AC-6(9)",
-      "IA-2(1)"
+      "IA-2(1)",
+      "AC-6(3)",
+      "AC-6(10)"
     ],
-    "baseline": "M/H",
+    "baseline": "L/M/H; M/H: AC-6(2), AC-6(9), AC-6(10); H only: AC-6(3); Not baselined: AC-2(7)",
     "iso_27001": [
       "A.8.2",
       "A.8.18"
@@ -455,12 +488,21 @@
     "control": "MFA and phishing-resistant authentication",
     "control_statement": "MFA is enforced for all users, and phishing-resistant MFA for privileged and boundary access.",
     "nist_800_53": [
+      "IA-2",
       "IA-2(1)",
       "IA-2(2)",
+      "IA-2(5)",
       "IA-2(8)",
-      "IA-5"
+      "IA-2(12)",
+      "IA-5",
+      "IA-6",
+      "IA-7",
+      "IA-11",
+      "IA-5(1)",
+      "IA-5(2)",
+      "IA-5(6)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: IA-5(2), IA-5(6); H only: IA-2(5)",
     "iso_27001": [
       "A.5.17",
       "A.8.5"
@@ -485,7 +527,7 @@
       "IA-5",
       "AC-2"
     ],
-    "baseline": "L/M/H (IA-3 M/H)",
+    "baseline": "L/M/H; M/H: IA-3",
     "iso_27001": [
       "A.5.17",
       "A.8.5"
@@ -503,15 +545,25 @@
   {
     "id": "IAM-07",
     "domain": "Identity & Access",
-    "control": "Remote access and session controls",
-    "control_statement": "Remote access goes through approved, encrypted, monitored channels with lockout, idle lock, and session termination.",
+    "control": "Remote and wireless access",
+    "control_statement": "Remote and wireless access goes through approved, encrypted, monitored channels with lockout, idle lock, and session termination.",
     "nist_800_53": [
       "AC-17",
+      "AC-18",
       "AC-7",
       "AC-11",
-      "AC-12"
+      "AC-12",
+      "AC-11(1)",
+      "AC-17(1)",
+      "AC-17(2)",
+      "AC-17(3)",
+      "AC-17(4)",
+      "AC-18(1)",
+      "AC-18(3)",
+      "AC-18(4)",
+      "AC-18(5)"
     ],
-    "baseline": "L/M/H (AC-11, AC-12 M/H)",
+    "baseline": "L/M/H; M/H: AC-11, AC-12, AC-11(1), AC-17(1), AC-17(2), AC-17(3), AC-17(4), AC-18(1), AC-18(3); H only: AC-18(4), AC-18(5)",
     "iso_27001": [
       "A.6.7",
       "A.8.5"
@@ -534,9 +586,10 @@
     "control_statement": "Anomalous sign-ins such as impossible travel or token theft are detected and acted on.",
     "nist_800_53": [
       "AC-2(12)",
-      "SI-4"
+      "SI-4",
+      "AC-2(13)"
     ],
-    "baseline": "M/H",
+    "baseline": "L/M/H; M/H: AC-2(13); H only: AC-2(12)",
     "iso_27001": [
       "A.8.16"
     ],
@@ -551,6 +604,63 @@
     "automation_level": "Fully automated"
   },
   {
+    "id": "IAM-09",
+    "domain": "Identity & Access",
+    "control": "External users and public content",
+    "control_statement": "Non-organizational users (agency customers, partners, the public) are identified and authenticated, actions allowed without sign-in are defined, information sharing is controlled, and public content is reviewed before posting.",
+    "nist_800_53": [
+      "IA-8",
+      "AC-14",
+      "AC-21",
+      "AC-22",
+      "IA-8(1)",
+      "IA-8(2)",
+      "IA-8(4)"
+    ],
+    "baseline": "L/M/H; M/H: AC-21",
+    "iso_27001": [
+      "A.5.14",
+      "A.5.15",
+      "A.5.16"
+    ],
+    "soc2_tsc": [
+      "CC6.1",
+      "CC6.2"
+    ],
+    "vdr_ver_rules": null,
+    "automation_approach": "Customer access through federated SSO (SAML or OIDC, PIV/CAC where agencies require it); a publish workflow requires review before public content goes live.",
+    "evidence": "IdP federation configs; public content review log",
+    "frequency": "Continuous",
+    "owner": "IAM Lead",
+    "automation_level": "Partially automated"
+  },
+  {
+    "id": "IAM-10",
+    "domain": "Identity & Access",
+    "control": "System use notification and session integrity",
+    "control_statement": "A system use banner appears before access, concurrent sessions are limited, idle network sessions are dropped, and session tokens are protected from hijacking.",
+    "nist_800_53": [
+      "AC-8",
+      "AC-10",
+      "SC-10",
+      "SC-23",
+      "AC-2(5)"
+    ],
+    "baseline": "L/M/H; M/H: SC-10, SC-23, AC-2(5); H only: AC-10",
+    "iso_27001": [
+      "A.8.5"
+    ],
+    "soc2_tsc": [
+      "CC6.1"
+    ],
+    "vdr_ver_rules": null,
+    "automation_approach": "Banner and session settings kept as code in the IdP and app config; a config scan checks them.",
+    "evidence": "Config scan results; automated test captures of the banner",
+    "frequency": "Continuous",
+    "owner": "IAM Lead",
+    "automation_level": "Fully automated"
+  },
+  {
     "id": "CFG-01",
     "domain": "Configuration & Change",
     "control": "Secure baseline configurations",
@@ -559,9 +669,15 @@
       "CM-2",
       "CM-6",
       "CM-7",
-      "CA-7"
+      "CM-9",
+      "CA-7",
+      "CM-2(2)",
+      "CM-2(3)",
+      "CM-2(7)",
+      "CM-6(1)",
+      "CM-6(2)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: CM-9, CM-2(2), CM-2(3), CM-2(7); H only: CM-6(1), CM-6(2)",
     "iso_27001": [
       "A.8.9"
     ],
@@ -588,9 +704,16 @@
       "CM-3",
       "CM-4",
       "CM-5",
-      "SA-10"
+      "SA-10",
+      "CM-3(1)",
+      "CM-3(2)",
+      "CM-3(4)",
+      "CM-3(6)",
+      "CM-4(1)",
+      "CM-4(2)",
+      "CM-5(1)"
     ],
-    "baseline": "M/H (CM-4, CM-5 L/M/H)",
+    "baseline": "L/M/H; M/H: CM-3, SA-10, CM-3(2), CM-3(4), CM-4(2); H only: CM-3(1), CM-3(6), CM-4(1), CM-5(1)",
     "iso_27001": [
       "A.8.32"
     ],
@@ -609,14 +732,20 @@
   {
     "id": "CFG-03",
     "domain": "Configuration & Change",
-    "control": "Least functionality and software installation",
-    "control_statement": "Only approved software runs, and unneeded ports, protocols, and services are disabled.",
+    "control": "Least functionality and isolation",
+    "control_statement": "Only approved software runs, unneeded ports, protocols, and services are disabled, and security functions, processes, and shared resources are isolated.",
     "nist_800_53": [
       "CM-7",
       "CM-10",
-      "CM-11"
+      "CM-11",
+      "SC-3",
+      "SC-4",
+      "SC-39",
+      "CM-7(1)",
+      "CM-7(2)",
+      "CM-7(5)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: SC-4, CM-7(1), CM-7(2), CM-7(5); H only: SC-3",
     "iso_27001": [
       "A.8.19"
     ],
@@ -642,9 +771,11 @@
       "AC-19",
       "CM-6",
       "SI-3",
-      "SC-28"
+      "SC-15",
+      "SC-28",
+      "AC-19(5)"
     ],
-    "baseline": "L/M/H (SC-28 M/H)",
+    "baseline": "L/M/H; M/H: SC-28, AC-19(5)",
     "iso_27001": [
       "A.8.1",
       "A.8.7"
@@ -669,9 +800,10 @@
       "RA-5",
       "RA-5(2)",
       "RA-5(5)",
-      "CA-7"
+      "CA-7",
+      "RA-5(4)"
     ],
-    "baseline": "L/M/H (RA-5(5) M/H)",
+    "baseline": "L/M/H; M/H: RA-5(5); H only: RA-5(4)",
     "iso_27001": [
       "A.8.8"
     ],
@@ -703,9 +835,10 @@
     "nist_800_53": [
       "RA-5",
       "SI-2",
-      "CA-5"
+      "CA-5",
+      "SI-2(2)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: SI-2(2)",
     "iso_27001": [
       "A.8.8"
     ],
@@ -734,7 +867,7 @@
       "CA-8",
       "CA-8(1)"
     ],
-    "baseline": "M/H",
+    "baseline": "H only: CA-8, CA-8(1)",
     "iso_27001": [
       "A.8.29",
       "A.5.35"
@@ -887,9 +1020,10 @@
     "nist_800_53": [
       "CA-7",
       "RA-5",
-      "SI-4"
+      "SI-4",
+      "SI-6"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; H only: SI-6",
     "iso_27001": [
       "A.8.8",
       "A.8.16"
@@ -916,11 +1050,21 @@
     "nist_800_53": [
       "AU-2",
       "AU-3",
+      "AU-5",
       "AU-9",
+      "AU-10",
       "AU-11",
-      "AU-12"
+      "AU-12",
+      "AU-3(1)",
+      "AU-5(1)",
+      "AU-5(2)",
+      "AU-9(2)",
+      "AU-9(3)",
+      "AU-9(4)",
+      "AU-12(1)",
+      "AU-12(3)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: AU-3(1), AU-9(4); H only: AU-10, AU-5(1), AU-5(2), AU-9(2), AU-9(3), AU-12(1), AU-12(3)",
     "iso_27001": [
       "A.8.15"
     ],
@@ -941,9 +1085,23 @@
     "control_statement": "Logs are centralized, correlated, and reviewed, and alerts are triaged.",
     "nist_800_53": [
       "AU-6",
-      "SI-4"
+      "AU-7",
+      "SI-4",
+      "AU-6(1)",
+      "AU-6(3)",
+      "AU-6(5)",
+      "AU-6(6)",
+      "AU-7(1)",
+      "SI-4(2)",
+      "SI-4(4)",
+      "SI-4(5)",
+      "SI-4(10)",
+      "SI-4(12)",
+      "SI-4(14)",
+      "SI-4(20)",
+      "SI-4(22)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: AU-7, AU-6(1), AU-6(3), AU-7(1), SI-4(2), SI-4(4), SI-4(5); H only: AU-6(5), AU-6(6), SI-4(10), SI-4(12), SI-4(14), SI-4(20), SI-4(22)",
     "iso_27001": [
       "A.8.16"
     ],
@@ -989,9 +1147,12 @@
       "IR-1",
       "IR-2",
       "IR-3",
-      "IR-8"
+      "IR-8",
+      "IR-2(1)",
+      "IR-2(2)",
+      "IR-3(2)"
     ],
-    "baseline": "L/M/H (IR-3 M/H)",
+    "baseline": "L/M/H; M/H: IR-3, IR-3(2); H only: IR-2(1), IR-2(2)",
     "iso_27001": [
       "A.5.24"
     ],
@@ -1015,9 +1176,16 @@
       "IR-4",
       "IR-5",
       "IR-6",
-      "IR-7"
+      "IR-7",
+      "IR-4(1)",
+      "IR-4(4)",
+      "IR-4(11)",
+      "IR-5(1)",
+      "IR-6(1)",
+      "IR-6(3)",
+      "IR-7(1)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: IR-4(1), IR-6(1), IR-6(3), IR-7(1); H only: IR-4(4), IR-4(11), IR-5(1)",
     "iso_27001": [
       "A.5.25",
       "A.5.26",
@@ -1074,9 +1242,27 @@
       "CP-2",
       "CP-6",
       "CP-7",
-      "CP-10"
+      "CP-8",
+      "CP-10",
+      "CP-2(1)",
+      "CP-2(3)",
+      "CP-2(5)",
+      "CP-2(8)",
+      "CP-6(1)",
+      "CP-6(2)",
+      "CP-6(3)",
+      "CP-7(1)",
+      "CP-7(2)",
+      "CP-7(3)",
+      "CP-7(4)",
+      "CP-8(1)",
+      "CP-8(2)",
+      "CP-8(3)",
+      "CP-8(4)",
+      "CP-10(2)",
+      "CP-10(4)"
     ],
-    "baseline": "L/M/H (CP-6, CP-7 M/H)",
+    "baseline": "L/M/H; M/H: CP-6, CP-7, CP-8, CP-2(1), CP-2(3), CP-2(8), CP-6(1), CP-6(3), CP-7(1), CP-7(2), CP-7(3), CP-8(1), CP-8(2), CP-10(2); H only: CP-2(5), CP-6(2), CP-7(4), CP-8(3), CP-8(4), CP-10(4)",
     "iso_27001": [
       "A.5.29",
       "A.5.30",
@@ -1101,9 +1287,13 @@
     "control_statement": "Backups are encrypted, immutable, matched to RPO, and restore-tested.",
     "nist_800_53": [
       "CP-9",
-      "CP-9(1)"
+      "CP-9(1)",
+      "CP-9(2)",
+      "CP-9(3)",
+      "CP-9(5)",
+      "CP-9(8)"
     ],
-    "baseline": "L/M/H (CP-9(1) M/H)",
+    "baseline": "L/M/H; M/H: CP-9(1), CP-9(8); H only: CP-9(2), CP-9(3), CP-9(5)",
     "iso_27001": [
       "A.8.13"
     ],
@@ -1124,9 +1314,13 @@
     "control": "Contingency plan testing",
     "control_statement": "DR is exercised at least annually and results drive plan updates.",
     "nist_800_53": [
-      "CP-4"
+      "CP-3",
+      "CP-4",
+      "CP-3(1)",
+      "CP-4(1)",
+      "CP-4(2)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: CP-4(1); H only: CP-3(1), CP-4(2)",
     "iso_27001": [
       "A.5.30"
     ],
@@ -1147,10 +1341,11 @@
     "control_statement": "Capacity is monitored and the architecture is built for availability and DoS resilience.",
     "nist_800_53": [
       "SC-5",
+      "SC-24",
       "AU-4",
       "CP-2(2)"
     ],
-    "baseline": "L/M/H (CP-2(2) M/H)",
+    "baseline": "L/M/H; H only: SC-24, CP-2(2)",
     "iso_27001": [
       "A.8.6",
       "A.8.14"
@@ -1175,7 +1370,7 @@
       "SC-28(1)",
       "SC-13"
     ],
-    "baseline": "M/H (SC-13 L/M/H)",
+    "baseline": "L/M/H; M/H: SC-28, SC-28(1)",
     "iso_27001": [
       "A.8.24"
     ],
@@ -1199,7 +1394,7 @@
       "SC-8(1)",
       "SC-13"
     ],
-    "baseline": "M/H",
+    "baseline": "L/M/H; M/H: SC-8, SC-8(1)",
     "iso_27001": [
       "A.5.14",
       "A.8.24"
@@ -1221,9 +1416,10 @@
     "control_statement": "Keys and certificates are generated, stored, rotated, and revoked per policy.",
     "nist_800_53": [
       "SC-12",
-      "SC-17"
+      "SC-17",
+      "SC-12(1)"
     ],
-    "baseline": "L/M/H (SC-17 M/H)",
+    "baseline": "L/M/H; M/H: SC-17; H only: SC-12(1)",
     "iso_27001": [
       "A.8.24"
     ],
@@ -1271,7 +1467,7 @@
       "AC-4",
       "SC-7"
     ],
-    "baseline": "M/H (SC-7 L/M/H)",
+    "baseline": "L/M/H; M/H: AC-4",
     "iso_27001": [
       "A.8.11",
       "A.8.12",
@@ -1296,9 +1492,17 @@
     "nist_800_53": [
       "SC-7",
       "SC-7(5)",
-      "AC-4"
+      "AC-4",
+      "CA-9",
+      "AC-4(4)",
+      "SC-7(3)",
+      "SC-7(4)",
+      "SC-7(7)",
+      "SC-7(8)",
+      "SC-7(18)",
+      "SC-7(21)"
     ],
-    "baseline": "L/M/H (enhancement M/H)",
+    "baseline": "L/M/H; M/H: SC-7(5), AC-4, SC-7(3), SC-7(4), SC-7(7), SC-7(8); H only: AC-4(4), SC-7(18), SC-7(21)",
     "iso_27001": [
       "A.8.20",
       "A.8.22"
@@ -1324,9 +1528,11 @@
       "SC-20",
       "SC-21",
       "SC-22",
-      "SC-5"
+      "SC-5",
+      "SI-8",
+      "SI-8(2)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: SI-8, SI-8(2)",
     "iso_27001": [
       "A.8.21",
       "A.8.23"
@@ -1350,9 +1556,12 @@
       "SA-3",
       "SA-8",
       "SA-15",
-      "PL-8"
+      "SA-16",
+      "SA-17",
+      "PL-8",
+      "SA-15(3)"
     ],
-    "baseline": "L/M/H (SA-15, PL-8 M/H)",
+    "baseline": "L/M/H; M/H: SA-15, PL-8, SA-15(3); H only: SA-16, SA-17",
     "iso_27001": [
       "A.5.8",
       "A.8.25",
@@ -1380,9 +1589,14 @@
     "nist_800_53": [
       "SA-11",
       "RA-5",
-      "SI-7"
+      "SI-7",
+      "SI-7(1)",
+      "SI-7(2)",
+      "SI-7(5)",
+      "SI-7(7)",
+      "SI-7(15)"
     ],
-    "baseline": "M/H",
+    "baseline": "L/M/H; M/H: SA-11, SI-7, SI-7(1), SI-7(7); H only: SI-7(2), SI-7(5), SI-7(15)",
     "iso_27001": [
       "A.8.28",
       "A.8.29"
@@ -1410,7 +1624,7 @@
       "AC-3",
       "SC-2"
     ],
-    "baseline": "L/M/H (SC-2 M/H)",
+    "baseline": "L/M/H; M/H: SC-2",
     "iso_27001": [
       "A.8.4",
       "A.8.31"
@@ -1434,9 +1648,10 @@
     "nist_800_53": [
       "SA-4",
       "SA-9",
-      "SA-11"
+      "SA-11",
+      "SA-21"
     ],
-    "baseline": "L/M/H (SA-11 M/H)",
+    "baseline": "L/M/H; M/H: SA-11; H only: SA-21",
     "iso_27001": [
       "A.8.30"
     ],
@@ -1451,6 +1666,33 @@
     "automation_level": "Partially automated"
   },
   {
+    "id": "SDL-05",
+    "domain": "Secure Development",
+    "control": "Input validation, error handling, and memory protection",
+    "control_statement": "Applications validate input, return errors without leaking sensitive detail, use memory protections, and control mobile code.",
+    "nist_800_53": [
+      "SI-10",
+      "SI-11",
+      "SI-16",
+      "SC-18"
+    ],
+    "baseline": "M/H",
+    "iso_27001": [
+      "A.8.26",
+      "A.8.28"
+    ],
+    "soc2_tsc": [
+      "CC7.1",
+      "CC8.1"
+    ],
+    "vdr_ver_rules": null,
+    "automation_approach": "SAST and DAST rules for injection and error leakage gate the pipeline; a WAF fronts public endpoints.",
+    "evidence": "SAST and DAST results; WAF policy",
+    "frequency": "Every build",
+    "owner": "AppSec",
+    "automation_level": "Fully automated"
+  },
+  {
     "id": "TPR-01",
     "domain": "Third-Party & Supply Chain",
     "control": "Vendor risk management",
@@ -1459,9 +1701,20 @@
       "SA-9",
       "SR-2",
       "SR-3",
-      "SR-6"
+      "SR-5",
+      "SR-6",
+      "SR-8",
+      "PS-7",
+      "RA-3(1)",
+      "SA-4",
+      "SA-4(1)",
+      "SA-4(2)",
+      "SA-4(5)",
+      "SA-4(9)",
+      "SA-4(10)",
+      "SR-2(1)"
     ],
-    "baseline": "L/M/H (SR-6 M/H)",
+    "baseline": "L/M/H; M/H: SR-6, SA-4(1), SA-4(2), SA-4(9); H only: SA-4(5)",
     "iso_27001": [
       "A.5.19",
       "A.5.20",
@@ -1485,9 +1738,12 @@
     "nist_800_53": [
       "SA-9(2)",
       "CA-3",
-      "AC-20"
+      "AC-20",
+      "AC-20(1)",
+      "AC-20(2)",
+      "CA-3(6)"
     ],
-    "baseline": "L/M/H (SA-9(2) M/H)",
+    "baseline": "L/M/H; M/H: SA-9(2), AC-20(1), AC-20(2); H only: CA-3(6)",
     "iso_27001": [
       "A.5.23"
     ],
@@ -1508,11 +1764,16 @@
     "control_statement": "SBOMs are generated, components are verified, and unsupported components are replaced.",
     "nist_800_53": [
       "SR-3",
+      "SR-9",
+      "SR-10",
       "SR-11",
       "SA-22",
-      "CM-8"
+      "CM-8",
+      "SR-9(1)",
+      "SR-11(1)",
+      "SR-11(2)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; H only: SR-9, SR-9(1)",
     "iso_27001": [
       "A.5.21"
     ],
@@ -1588,9 +1849,10 @@
       "AT-2",
       "AT-2(2)",
       "AT-3",
-      "AT-4"
+      "AT-4",
+      "AT-2(3)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: AT-2(3)",
     "iso_27001": [
       "A.6.3"
     ],
@@ -1613,12 +1875,30 @@
     "nist_800_53": [
       "PE-2",
       "PE-3",
+      "PE-4",
+      "PE-5",
       "PE-6",
       "PE-8",
+      "PE-9",
+      "PE-10",
+      "PE-11",
+      "PE-12",
       "PE-13",
-      "PE-14"
+      "PE-14",
+      "PE-15",
+      "PE-16",
+      "PE-17",
+      "PE-18",
+      "PE-3(1)",
+      "PE-6(1)",
+      "PE-6(4)",
+      "PE-8(1)",
+      "PE-11(1)",
+      "PE-13(1)",
+      "PE-13(2)",
+      "PE-15(1)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: PE-4, PE-5, PE-9, PE-10, PE-11, PE-17, PE-6(1), PE-13(1); H only: PE-18, PE-3(1), PE-6(4), PE-8(1), PE-11(1), PE-13(2), PE-15(1)",
     "iso_27001": [
       "A.7.1 through A.7.14"
     ],
@@ -1634,6 +1914,62 @@
     "automation_level": "Partially automated"
   },
   {
+    "id": "MNT-01",
+    "domain": "Maintenance",
+    "control": "Controlled maintenance",
+    "control_statement": "Maintenance is scheduled, approved, and recorded, tools are controlled, maintainers are authorized, and support contracts or spares meet recovery needs. Hardware maintenance is mostly inherited from the IaaS provider.",
+    "nist_800_53": [
+      "MA-2",
+      "MA-3",
+      "MA-5",
+      "MA-6",
+      "MA-2(2)",
+      "MA-3(1)",
+      "MA-3(2)",
+      "MA-3(3)",
+      "MA-5(1)"
+    ],
+    "baseline": "L/M/H; M/H: MA-3, MA-6, MA-3(1), MA-3(2), MA-3(3); H only: MA-2(2), MA-5(1)",
+    "iso_27001": [
+      "A.7.13"
+    ],
+    "soc2_tsc": [
+      "CC8.1",
+      "A1.2"
+    ],
+    "vdr_ver_rules": null,
+    "automation_approach": "Maintenance windows and approvals run through change tickets; provider maintenance is inherited through the customer responsibility matrix.",
+    "evidence": "Maintenance tickets; authorized maintainer list; CRM",
+    "frequency": "Per event",
+    "owner": "Infrastructure",
+    "automation_level": "Partially automated"
+  },
+  {
+    "id": "MNT-02",
+    "domain": "Maintenance",
+    "control": "Remote (nonlocal) maintenance",
+    "control_statement": "Remote maintenance and diagnostics use strong authentication, are logged, and sessions end when the work is done.",
+    "nist_800_53": [
+      "MA-4",
+      "MA-4(3)"
+    ],
+    "baseline": "L/M/H; H only: MA-4(3)",
+    "iso_27001": [
+      "A.7.13",
+      "A.8.2"
+    ],
+    "soc2_tsc": [
+      "CC6.1",
+      "CC6.6"
+    ],
+    "vdr_ver_rules": null,
+    "automation_approach": "Remote admin only through a bastion or JIT access with MFA, with session recordings sent to the SIEM.",
+    "evidence": "Session recordings; JIT approvals",
+    "frequency": "Continuous",
+    "owner": "Infrastructure",
+    "automation_level": "Fully automated"
+  },
+  {
     "id": "CMP-01",
     "domain": "Compliance & Monitoring",
     "control": "Continuous monitoring (ConMon)",
@@ -1641,9 +1977,11 @@
     "nist_800_53": [
       "CA-7",
       "CA-5",
-      "PM-31"
+      "PM-31",
+      "CA-7(1)",
+      "CA-7(4)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: CA-7(1); Program (PM)",
     "iso_27001": [
       "Cl. 9.1",
       "A.5.36"
@@ -1671,9 +2009,10 @@
     "nist_800_53": [
       "CA-2",
       "CA-2(1)",
-      "CA-6"
+      "CA-6",
+      "CA-2(2)"
     ],
-    "baseline": "L/M/H",
+    "baseline": "L/M/H; M/H: CA-2(1); H only: CA-2(2)",
     "iso_27001": [
       "A.5.35",
       "A.8.34",
@@ -1699,7 +2038,7 @@
       "PM-14",
       "CA-5"
     ],
-    "baseline": "Program",
+    "baseline": "L/M/H; Program (PM)",
     "iso_27001": [
       "Cl. 9.3",
       "Cl. 10.1",
@@ -1724,6 +2063,7 @@
     "nist_800_53": [
       "PL-2",
       "SA-4",
+      "SA-5",
       "CM-10"
     ],
     "baseline": "L/M/H",

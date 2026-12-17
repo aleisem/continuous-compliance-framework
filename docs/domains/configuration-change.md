@@ -14,8 +14,8 @@ Hardened baselines (CIS or DISA STIG) are defined for each component type, enfor
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | CM-2, CM-6, CM-7, CA-7 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | CM-2, CM-6, CM-7, CM-9, CA-7, CM-2(2), CM-2(3), CM-2(7), CM-6(1), CM-6(2) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: CM-9, CM-2(2), CM-2(3), CM-2(7); H only: CM-6(1), CM-6(2) |
 | ISO 27001:2022 | A.8.9 |
 | SOC 2 TSC | CC5.2, CC7.1 |
 | FedRAMP VDR / VER | VDR-CSO-MSP, VDR-TFR-PDD |
@@ -33,8 +33,8 @@ Changes are requested, assessed, tested, approved, and recorded. Systems are red
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | CM-3, CM-4, CM-5, SA-10 |
-| Baseline | M/H (CM-4, CM-5 L/M/H) |
+| NIST 800-53 Rev 5 | CM-3, CM-4, CM-5, SA-10, CM-3(1), CM-3(2), CM-3(4), CM-3(6), CM-4(1), CM-4(2), CM-5(1) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: CM-3, SA-10, CM-3(2), CM-3(4), CM-4(2); H only: CM-3(1), CM-3(6), CM-4(1), CM-5(1) |
 | ISO 27001:2022 | A.8.32 |
 | SOC 2 TSC | CC8.1 |
 | FedRAMP VDR / VER | VDR-CSO-DAC |
@@ -46,14 +46,14 @@ Changes are requested, assessed, tested, approved, and recorded. Systems are red
 
 <a id="cfg-03"></a>
 
-## CFG-03 Least functionality and software installation
+## CFG-03 Least functionality and isolation
 
-Only approved software runs, and unneeded ports, protocols, and services are disabled.
+Only approved software runs, unneeded ports, protocols, and services are disabled, and security functions, processes, and shared resources are isolated.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | CM-7, CM-10, CM-11 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | CM-7, CM-10, CM-11, SC-3, SC-4, SC-39, CM-7(1), CM-7(2), CM-7(5) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SC-4, CM-7(1), CM-7(2), CM-7(5); H only: SC-3 |
 | ISO 27001:2022 | A.8.19 |
 | SOC 2 TSC | CC5.2, CC6.8 |
 | FedRAMP VDR / VER | VDR-CSO-DFR |
@@ -71,8 +71,8 @@ Endpoints are managed, encrypted, patched, and run EDR and anti-malware.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | AC-19, CM-6, SI-3, SC-28 |
-| Baseline | L/M/H (SC-28 M/H) |
+| NIST 800-53 Rev 5 | AC-19, CM-6, SI-3, SC-15, SC-28, AC-19(5) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SC-28, AC-19(5) |
 | ISO 27001:2022 | A.8.1, A.8.7 |
 | SOC 2 TSC | CC6.7, CC6.8 |
 | FedRAMP VDR / VER | — |

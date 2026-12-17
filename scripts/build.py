@@ -32,13 +32,22 @@ from openpyxl.utils import get_column_letter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from validate import (  # noqa: E402
+    BASELINE_LEVELS,
+    BASELINES,
     ISO_ANNEX_A,
     SOC2_CRITERIA,
+    allowed_outside_high_ids,
     automation_summary,
+    baseline_counts,
     domain_summary,
     expand_iso_references,
+    extract_nist_ids,
     extract_soc2_criteria,
+    is_enhancement,
     load_data,
+    lowest_baseline,
+    nist_coverage,
+    nist_mapping,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -95,41 +104,105 @@ def markdown_table(headers: list[str], rows: list[list[str]]) -> list[str]:
     return lines
 
 
-def nist_sort_key(control_id: str) -> tuple:
-    match = re.match(r"^([A-Z]{2})-(\d+)(?:\((\d+)\))?$", control_id)
-    if not match:
-        return ("ZZ", 10**6, 10**6)
-    family, number, enhancement = match.groups()
-    return (family, int(number), int(enhancement or 0))
+BASELINE_INITIALS = {"Low": "L", "Moderate": "M", "High": "H"}
 
 
 def build_nist_crosswalk(controls: list[dict]) -> None:
-    mapping: dict[str, list[dict]] = {}
-    other: dict[str, list[dict]] = {}
-    for control in controls:
-        for entry in control.get("nist_800_53") or []:
-            target = mapping if NIST_ID_PATTERN.match(entry) else other
-            target.setdefault(entry, []).append(control)
+    """Every item in the High baseline, grouped by family, with its mappings.
 
-    rows = []
-    for nist_id in sorted(mapping, key=nist_sort_key):
-        linked = ", ".join(control_link(c) for c in mapping[nist_id])
-        names = "; ".join(c["control"] for c in mapping[nist_id])
-        rows.append([f"`{nist_id}`", linked, escape_cell(names)])
+    The rows come from the NIST OSCAL profiles in reference/nist-800-53b/, so
+    this page lists the baseline itself rather than only what the control map
+    happens to cite.
+    """
+    mapping = nist_mapping(controls)
+    high = BASELINES["High"]
+    base_total, enhancement_total = baseline_counts("High")
+
+    coverage_rows = []
+    for level in reversed(BASELINE_LEVELS):
+        mapped, total = nist_coverage(controls, level)
+        base, enhancements = baseline_counts(level)
+        coverage_rows.append([
+            level,
+            str(base),
+            str(enhancements),
+            str(total),
+            str(mapped),
+            f"{mapped / total * 100:.0f}%",
+        ])
 
     lines = [
         GENERATED_HEADER,
         "",
         "# Crosswalk: NIST SP 800-53 Rev 5 (FedRAMP) to unified controls",
         "",
-        f"{len(mapping)} NIST SP 800-53 Rev 5 controls and control enhancements are "
-        f"cited across the {len(controls)} unified controls. Baselines follow "
-        "NIST SP 800-53B; confirm parameters and additions against the official "
-        "FedRAMP Rev 5 baseline.",
+        f"Every control and enhancement in the NIST SP 800-53B High baseline "
+        f"({len(high)} in total: {base_total} base controls and "
+        f"{enhancement_total} enhancements) maps to at least one of the "
+        f"{len(controls)} unified controls. `scripts/validate.py` fails if one "
+        "goes missing.",
+        "",
+        "Baseline membership is read from the official NIST OSCAL profiles "
+        "vendored in [`reference/nist-800-53b/`](../reference/nist-800-53b/). "
+        "The Baseline column shows the lowest baseline each item appears in: "
+        "`L` is Low, Moderate, and High; `M` is Moderate and High; `H` is High "
+        "only.",
+        "",
+        "FedRAMP High adds its own controls and parameter values on top of NIST "
+        "High, so check the official FedRAMP Rev 5 High baseline before using "
+        "this in an SSP.",
+        "",
+        "## Coverage",
         "",
     ]
-    lines += markdown_table(["NIST control", "Unified controls", "Control names"], rows)
+    lines += markdown_table(
+        ["Baseline", "Base controls", "Enhancements", "Total", "Mapped", "Covered"],
+        coverage_rows,
+    )
 
+    allow_listed = allowed_outside_high_ids(controls)
+    if allow_listed:
+        lines += [
+            "",
+            f"The control map also cites {len(allow_listed)} identifiers from "
+            "outside the Low, Moderate, and High baselines: "
+            + ", ".join(f"`{nist_id}`" for nist_id in allow_listed)
+            + ". PM controls are program management, PT controls and RA-8 are "
+            "the privacy baseline, and AC-2(7) is not baselined.",
+        ]
+
+    families: dict[str, list[str]] = {}
+    for nist_id in high:
+        families.setdefault(nist_id.split("-", 1)[0], []).append(nist_id)
+
+    for family, nist_ids in families.items():
+        rows = []
+        for nist_id in nist_ids:
+            items = mapping.get(nist_id, [])
+            rows.append([
+                f"`{nist_id}`",
+                BASELINE_INITIALS[lowest_baseline(nist_id)],
+                ", ".join(control_link(c) for c in items),
+                escape_cell("; ".join(c["control"] for c in items)),
+            ])
+        enhancements = sum(1 for nist_id in nist_ids if is_enhancement(nist_id))
+        lines += [
+            "",
+            f"## {family}",
+            "",
+            f"{len(nist_ids) - enhancements} base controls and {enhancements} "
+            f"enhancements in the High baseline.",
+            "",
+        ]
+        lines += markdown_table(
+            ["NIST control", "Baseline", "Unified controls", "Control names"], rows
+        )
+
+    other: dict[str, list[dict]] = {}
+    for control in controls:
+        for entry in control.get("nist_800_53") or []:
+            if not NIST_ID_PATTERN.match(entry):
+                other.setdefault(entry, []).append(control)
     if other:
         other_rows = [
             [escape_cell(entry), ", ".join(control_link(c) for c in items)]
@@ -140,7 +213,8 @@ def build_nist_crosswalk(controls: list[dict]) -> None:
             "## Other NIST references",
             "",
             "Notes from the control map that name a family or a scoping decision "
-            "rather than a single control ID.",
+            "rather than a single control ID. `scripts/validate.py` expands "
+            "GOV-01's \"-1 control of every family\" when it checks coverage.",
             "",
         ]
         lines += markdown_table(["Reference", "Unified controls"], other_rows)
@@ -317,7 +391,7 @@ def build_domain_pages(controls: list[dict]) -> None:
             ]
             fields = [
                 ("NIST 800-53 Rev 5", ", ".join(control.get("nist_800_53") or []) or "—"),
-                ("Baseline", control.get("baseline") or "—"),
+                ("Baseline (NIST 800-53B)", control.get("baseline") or "—"),
                 ("ISO 27001:2022", ", ".join(control.get("iso_27001") or []) or "—"),
                 ("SOC 2 TSC", ", ".join(control.get("soc2_tsc") or []) or "—"),
                 ("FedRAMP VDR / VER", ", ".join(control.get("vdr_ver_rules") or []) or "—"),
@@ -427,17 +501,24 @@ def build_workbook(controls: list[dict], rules: list[dict]) -> None:
 
     counts = automation_summary(controls)
     about = workbook.create_sheet("About")
+    high_mapped, high_total = nist_coverage(controls, "High")
+    high_base, high_enhancements = baseline_counts("High")
     about_rows = [
-        ["Unified control framework: FedRAMP Rev 5, ISO/IEC 27001:2022, SOC 2 Type II"],
+        ["Unified control framework: NIST 800-53 Rev 5 High, ISO/IEC 27001:2022, "
+         "SOC 2 Type II"],
         [],
-        ["One control set, tested once, with evidence reused across all three "
-         "frameworks, plus FedRAMP's 2026 Vulnerability Detection and Response (VDR) "
-         "and Vulnerability Evaluation and Reporting (VER) rules."],
+        [f"{len(controls)} controls mapped across the full NIST 800-53 Rev 5 High "
+         "baseline (the basis of FedRAMP High), ISO 27001:2022, SOC 2 Type II, and "
+         "FedRAMP's 2026 VDR/VER rules, with automated evidence patterns and "
+         "CI-validated coverage."],
         [],
         ["Unified controls", len(controls)],
         ["Fully automated", counts["Fully automated"]],
         ["Partially automated", counts["Partially automated"]],
         ["Manual", counts["Manual"]],
+        ["NIST SP 800-53B High baseline items mapped",
+         f"{high_mapped} of {high_total} ({high_base} base controls, "
+         f"{high_enhancements} enhancements)"],
         ["ISO/IEC 27001:2022 Annex A controls mapped", len(ISO_ANNEX_A)],
         ["SOC 2 criteria mapped (Security, Availability, Confidentiality)", len(SOC2_CRITERIA)],
         ["FedRAMP VDR and VER rules mapped", len(rules)],
@@ -449,8 +530,10 @@ def build_workbook(controls: list[dict], rules: list[dict]) -> None:
         ["License", "Framework content CC BY 4.0; scripts MIT."],
         [],
         ["Caveats"],
-        ["Baselines follow NIST SP 800-53B. Check enhancements and parameters "
-         "against the official FedRAMP Rev 5 baseline before writing an SSP."],
+        ["Baselines follow NIST SP 800-53B, read from the official NIST OSCAL "
+         "profiles in reference/nist-800-53b/. FedRAMP High adds controls and "
+         "parameters of its own, so check the official FedRAMP Rev 5 High baseline "
+         "before writing an SSP."],
         ["Cross-framework mappings are many-to-many and partly judgment."],
         ["FedRAMP's VDR timeframe variants are not labelled by class on the source "
          "page; confirm the class before quoting a number."],

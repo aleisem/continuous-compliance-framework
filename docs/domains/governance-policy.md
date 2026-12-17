@@ -15,7 +15,7 @@ Security policies and procedures are documented, approved by management, publish
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | PL-1, PM-1, and the -1 control of every family |
-| Baseline | L/M/H |
+| Baseline (NIST 800-53B) | L/M/H; Program (PM) |
 | ISO 27001:2022 | A.5.1, A.5.37 |
 | SOC 2 TSC | CC5.3, CC1.1, CC2.2 |
 | FedRAMP VDR / VER | — |
@@ -33,8 +33,8 @@ Security roles are defined, an accountable executive is named, and leadership re
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | PM-2, PM-10, PM-29 |
-| Baseline | Program |
+| NIST 800-53 Rev 5 | PM-2, PM-10, PM-29, PS-9, SA-2 |
+| Baseline (NIST 800-53B) | L/M/H; Program (PM) |
 | ISO 27001:2022 | A.5.2, A.5.4, Cl. 5.1, Cl. 5.3 |
 | SOC 2 TSC | CC1.2, CC1.3, CC1.5 |
 | FedRAMP VDR / VER | — |
@@ -53,7 +53,7 @@ Conflicting duties are separated so no one person can request, approve, and depl
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | AC-5 |
-| Baseline | M/H |
+| Baseline (NIST 800-53B) | M/H |
 | ISO 27001:2022 | A.5.3 |
 | SOC 2 TSC | CC5.1, CC6.3 |
 | FedRAMP VDR / VER | — |
@@ -72,7 +72,7 @@ Contacts with regulators, law enforcement, CISA, the FedRAMP PMO, agency custome
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | IR-6, SI-5, PM-15 |
-| Baseline | L/M/H |
+| Baseline (NIST 800-53B) | L/M/H; Program (PM) |
 | ISO 27001:2022 | A.5.5, A.5.6 |
 | SOC 2 TSC | CC2.3 |
 | FedRAMP VDR / VER | — |
@@ -90,8 +90,8 @@ One documented boundary aligns the FedRAMP authorization boundary, the ISO ISMS 
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | PL-2, CA-3, CM-8 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | PL-2, PL-10, PL-11, CA-3, CM-8 |
+| Baseline (NIST 800-53B) | L/M/H |
 | ISO 27001:2022 | Cl. 4.1, Cl. 4.2, Cl. 4.3, Cl. 4.4 |
 | SOC 2 TSC | CC2.1, CC2.3 (plus SOC 2 description criteria) |
 | FedRAMP VDR / VER | — |

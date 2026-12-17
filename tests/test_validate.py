@@ -19,6 +19,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import validate  # noqa: E402
 
 
+def high_baseline_ids(exclude: set[str] | None = None) -> list[str]:
+    """Every ID in the High baseline, so the fixture starts at full coverage."""
+    excluded = exclude or set()
+    return [nist_id for nist_id in validate.BASELINES["High"] if nist_id not in excluded]
+
+
 def make_controls() -> list[dict]:
     """Two controls that together satisfy every coverage check."""
     return [
@@ -27,8 +33,8 @@ def make_controls() -> list[dict]:
             "domain": "Governance & Policy",
             "control": "Policy set",
             "control_statement": "Policies are approved and reviewed.",
-            "nist_800_53": ["PL-1"],
-            "baseline": "L/M/H",
+            "nist_800_53": high_baseline_ids(exclude={"RA-5"}),
+            "baseline": validate.baseline_label(high_baseline_ids(exclude={"RA-5"})),
             "iso_27001": [
                 "A.5.1 through A.5.37",
                 "A.6.1 through A.6.8",
@@ -49,7 +55,7 @@ def make_controls() -> list[dict]:
             "control": "Vulnerability detection",
             "control_statement": "Vulnerabilities are detected persistently.",
             "nist_800_53": ["RA-5"],
-            "baseline": "L/M/H",
+            "baseline": validate.baseline_label(["RA-5"]),
             "iso_27001": ["A.8.8"],
             "soc2_tsc": ["CC7.1"],
             "vdr_ver_rules": ["VDR-CSO-DET"],
@@ -102,6 +108,78 @@ def test_malformed_control_id_fails(controls, rules):
 def test_duplicate_control_id_fails(controls, rules):
     controls[1]["id"] = controls[0]["id"]
     assert validate.check_control_ids(controls, rules)
+
+
+def test_dropping_a_base_control_from_the_high_baseline_fails(controls, rules):
+    controls[0]["nist_800_53"] = high_baseline_ids(exclude={"RA-5", "AC-8"})
+    controls[0]["baseline"] = validate.baseline_label(controls[0]["nist_800_53"])
+    errors = validate.check_nist_high_coverage(controls, rules)
+    assert errors and "AC-8" in errors[0]
+
+
+def test_dropping_an_enhancement_from_the_high_baseline_fails(controls, rules):
+    controls[0]["nist_800_53"] = high_baseline_ids(exclude={"RA-5", "SI-4(22)"})
+    controls[0]["baseline"] = validate.baseline_label(controls[0]["nist_800_53"])
+    errors = validate.check_nist_high_coverage(controls, rules)
+    assert errors and "SI-4(22)" in errors[0]
+
+
+def test_high_baseline_sizes_match_the_published_profiles():
+    assert len(validate.BASELINES["High"]) == 370
+    assert validate.baseline_counts("High") == (188, 182)
+    assert len(validate.BASELINES["Moderate"]) == 287
+    assert len(validate.BASELINES["Low"]) == 149
+
+
+def test_lower_baselines_are_subsets_of_higher_ones():
+    assert validate.BASELINE_SETS["Low"] <= validate.BASELINE_SETS["Moderate"]
+    assert validate.BASELINE_SETS["Moderate"] <= validate.BASELINE_SETS["High"]
+
+
+def test_oscal_enhancement_ids_are_converted_to_control_map_form():
+    assert validate.format_nist_id("ac-2") == "AC-2"
+    assert validate.format_nist_id("si-4.22") == "SI-4(22)"
+
+
+def test_every_family_minus_one_shorthand_is_expanded(controls, rules):
+    found = validate.extract_nist_ids(["PL-1", "the -1 control of every family"])
+    assert "AC-1" in found and "SR-1" in found
+    assert len(found) == len(validate.BASELINE_FAMILIES)
+
+
+def test_privacy_family_text_is_not_parsed_as_an_id():
+    entries = ["PT family", "RA-8 (NIST privacy baseline, outside FedRAMP baselines)"]
+    assert validate.extract_nist_ids(entries) == ["RA-8"]
+    assert validate.baseline_label(entries) == "Privacy baseline"
+
+
+def test_scoping_note_without_a_control_id_yields_nothing():
+    assert validate.extract_nist_ids(["No direct control (cover in RA-3 scope)"]) == []
+
+
+def test_nist_id_outside_the_high_baseline_fails(controls, rules):
+    controls[1]["nist_800_53"] = ["RA-5", "RA-99"]
+    assert validate.check_nist_ids_in_high_baseline(controls, rules)
+
+
+def test_allow_listed_ids_outside_the_high_baseline_pass(controls, rules):
+    controls[1]["nist_800_53"] = ["RA-5", "PM-9", "RA-8", "AC-2(7)"]
+    controls[1]["baseline"] = validate.baseline_label(controls[1]["nist_800_53"])
+    assert validate.check_nist_ids_in_high_baseline(controls, rules) == []
+
+
+def test_baseline_column_drift_fails(controls, rules):
+    controls[1]["baseline"] = "H only: RA-5"
+    errors = validate.check_baseline_column(controls, rules)
+    assert errors and "VUL-01" in errors[0]
+
+
+def test_baseline_label_uses_the_published_format():
+    assert validate.baseline_label(["AC-3", "AC-6"]) == "L/M/H; M/H: AC-6"
+    assert validate.baseline_label(["CA-8", "CA-8(1)"]) == "H only: CA-8, CA-8(1)"
+    assert validate.baseline_label(["SI-10"]) == "M/H"
+    assert validate.baseline_label(["PM-9"]) == "Program (PM)"
+    assert validate.baseline_label(["AC-2(7)"]) == "Not baselined: AC-2(7)"
 
 
 def test_missing_iso_annex_a_control_fails(controls, rules):
@@ -171,8 +249,15 @@ def test_summaries_count_controls_by_domain_and_automation_level(controls, rules
 def test_real_data_passes_all_checks():
     real_controls, real_rules = validate.load_data()
     assert validate.run_checks(real_controls, real_rules) == []
-    assert len(real_controls) == 66
+    assert len(real_controls) == 71
     assert len(real_rules) == 41
+
+
+def test_real_data_maps_the_entire_high_baseline():
+    real_controls, _ = validate.load_data()
+    for level in validate.BASELINE_LEVELS:
+        mapped, total = validate.nist_coverage(real_controls, level)
+        assert mapped == total, f"{level} baseline is not fully mapped"
 
 
 def test_fixtures_are_independent_between_tests(controls):

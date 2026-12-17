@@ -2,7 +2,7 @@
 
 # Identity & Access
 
-8 unified controls. 7 fully automated, 1 partially automated, 0 manual.
+10 unified controls. 8 fully automated, 2 partially automated, 0 manual.
 
 Crosswalks: [NIST 800-53](../crosswalk-nist-800-53.md) | [ISO 27001](../crosswalk-iso-27001.md) | [SOC 2](../crosswalk-soc2.md) | [VDR/VER](../crosswalk-vdr-ver.md)
 
@@ -14,8 +14,8 @@ Accounts are provisioned, changed, and removed through an HR-driven workflow, an
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | AC-2, AC-2(1), AC-2(3), PS-4, PS-5 |
-| Baseline | L/M/H (enhancements M/H) |
+| NIST 800-53 Rev 5 | AC-2, AC-2(1), AC-2(3), IA-4, IA-12, PS-4, PS-5, AC-2(2), AC-2(4), IA-4(4), IA-12(2), IA-12(3), IA-12(4), IA-12(5), PS-4(2) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AC-2(1), AC-2(3), IA-12, AC-2(2), AC-2(4), IA-4(4), IA-12(2), IA-12(3), IA-12(5); H only: IA-12(4), PS-4(2) |
 | ISO 27001:2022 | A.5.16, A.5.18, A.6.5 |
 | SOC 2 TSC | CC6.2, CC6.3 |
 | FedRAMP VDR / VER | — |
@@ -34,7 +34,7 @@ System owners review access on a set cadence; privileged access is reviewed more
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | AC-2, AC-6(7) |
-| Baseline | L/M/H |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AC-6(7) |
 | ISO 27001:2022 | A.5.18 |
 | SOC 2 TSC | CC6.2, CC6.3 |
 | FedRAMP VDR / VER | — |
@@ -52,8 +52,8 @@ Access is granted by role on a least-privilege basis.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | AC-3, AC-6, AC-6(1), AC-6(5) |
-| Baseline | L/M/H (AC-6 M/H) |
+| NIST 800-53 Rev 5 | AC-3, AC-6, AC-6(1), AC-6(5), AC-2(11) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AC-6, AC-6(1), AC-6(5); H only: AC-2(11) |
 | ISO 27001:2022 | A.5.15, A.8.3 |
 | SOC 2 TSC | CC6.1, CC6.3 |
 | FedRAMP VDR / VER | — |
@@ -71,8 +71,8 @@ Admin access uses separate accounts, just-in-time elevation, MFA, and session lo
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | AC-2(7), AC-6(2), AC-6(9), IA-2(1) |
-| Baseline | M/H |
+| NIST 800-53 Rev 5 | AC-2(7), AC-6(2), AC-6(9), IA-2(1), AC-6(3), AC-6(10) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AC-6(2), AC-6(9), AC-6(10); H only: AC-6(3); Not baselined: AC-2(7) |
 | ISO 27001:2022 | A.8.2, A.8.18 |
 | SOC 2 TSC | CC6.1, CC6.3 |
 | FedRAMP VDR / VER | — |
@@ -90,8 +90,8 @@ MFA is enforced for all users, and phishing-resistant MFA for privileged and bou
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | IA-2(1), IA-2(2), IA-2(8), IA-5 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | IA-2, IA-2(1), IA-2(2), IA-2(5), IA-2(8), IA-2(12), IA-5, IA-6, IA-7, IA-11, IA-5(1), IA-5(2), IA-5(6) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: IA-5(2), IA-5(6); H only: IA-2(5) |
 | ISO 27001:2022 | A.5.17, A.8.5 |
 | SOC 2 TSC | CC6.1 |
 | FedRAMP VDR / VER | — |
@@ -110,7 +110,7 @@ Service accounts, API keys, and workload identities are inventoried, owned, scop
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | IA-3, IA-5, AC-2 |
-| Baseline | L/M/H (IA-3 M/H) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: IA-3 |
 | ISO 27001:2022 | A.5.17, A.8.5 |
 | SOC 2 TSC | CC6.1 |
 | FedRAMP VDR / VER | — |
@@ -122,14 +122,14 @@ Service accounts, API keys, and workload identities are inventoried, owned, scop
 
 <a id="iam-07"></a>
 
-## IAM-07 Remote access and session controls
+## IAM-07 Remote and wireless access
 
-Remote access goes through approved, encrypted, monitored channels with lockout, idle lock, and session termination.
+Remote and wireless access goes through approved, encrypted, monitored channels with lockout, idle lock, and session termination.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | AC-17, AC-7, AC-11, AC-12 |
-| Baseline | L/M/H (AC-11, AC-12 M/H) |
+| NIST 800-53 Rev 5 | AC-17, AC-18, AC-7, AC-11, AC-12, AC-11(1), AC-17(1), AC-17(2), AC-17(3), AC-17(4), AC-18(1), AC-18(3), AC-18(4), AC-18(5) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AC-11, AC-12, AC-11(1), AC-17(1), AC-17(2), AC-17(3), AC-17(4), AC-18(1), AC-18(3); H only: AC-18(4), AC-18(5) |
 | ISO 27001:2022 | A.6.7, A.8.5 |
 | SOC 2 TSC | CC6.1, CC6.6 |
 | FedRAMP VDR / VER | — |
@@ -147,8 +147,8 @@ Anomalous sign-ins such as impossible travel or token theft are detected and act
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | AC-2(12), SI-4 |
-| Baseline | M/H |
+| NIST 800-53 Rev 5 | AC-2(12), SI-4, AC-2(13) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AC-2(13); H only: AC-2(12) |
 | ISO 27001:2022 | A.8.16 |
 | SOC 2 TSC | CC7.2 |
 | FedRAMP VDR / VER | — |
@@ -156,4 +156,42 @@ Anomalous sign-ins such as impossible travel or token theft are detected and act
 | Evidence | SOAR playbook runs; alert records |
 | Frequency | Continuous |
 | Owner | Security Ops |
+| Automation level | Fully automated |
+
+<a id="iam-09"></a>
+
+## IAM-09 External users and public content
+
+Non-organizational users (agency customers, partners, the public) are identified and authenticated, actions allowed without sign-in are defined, information sharing is controlled, and public content is reviewed before posting.
+
+| Field | Value |
+|---|---|
+| NIST 800-53 Rev 5 | IA-8, AC-14, AC-21, AC-22, IA-8(1), IA-8(2), IA-8(4) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AC-21 |
+| ISO 27001:2022 | A.5.14, A.5.15, A.5.16 |
+| SOC 2 TSC | CC6.1, CC6.2 |
+| FedRAMP VDR / VER | — |
+| Automation approach | Customer access through federated SSO (SAML or OIDC, PIV/CAC where agencies require it); a publish workflow requires review before public content goes live. |
+| Evidence | IdP federation configs; public content review log |
+| Frequency | Continuous |
+| Owner | IAM Lead |
+| Automation level | Partially automated |
+
+<a id="iam-10"></a>
+
+## IAM-10 System use notification and session integrity
+
+A system use banner appears before access, concurrent sessions are limited, idle network sessions are dropped, and session tokens are protected from hijacking.
+
+| Field | Value |
+|---|---|
+| NIST 800-53 Rev 5 | AC-8, AC-10, SC-10, SC-23, AC-2(5) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SC-10, SC-23, AC-2(5); H only: AC-10 |
+| ISO 27001:2022 | A.8.5 |
+| SOC 2 TSC | CC6.1 |
+| FedRAMP VDR / VER | — |
+| Automation approach | Banner and session settings kept as code in the IdP and app config; a config scan checks them. |
+| Evidence | Config scan results; automated test captures of the banner |
+| Frequency | Continuous |
+| Owner | IAM Lead |
 | Automation level | Fully automated |

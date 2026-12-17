@@ -2,7 +2,7 @@
 
 # Secure Development
 
-4 unified controls. 2 fully automated, 2 partially automated, 0 manual.
+5 unified controls. 3 fully automated, 2 partially automated, 0 manual.
 
 Crosswalks: [NIST 800-53](../crosswalk-nist-800-53.md) | [ISO 27001](../crosswalk-iso-27001.md) | [SOC 2](../crosswalk-soc2.md) | [VDR/VER](../crosswalk-vdr-ver.md)
 
@@ -14,8 +14,8 @@ Security requirements, threat modeling, and architecture review are part of the 
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SA-3, SA-8, SA-15, PL-8 |
-| Baseline | L/M/H (SA-15, PL-8 M/H) |
+| NIST 800-53 Rev 5 | SA-3, SA-8, SA-15, SA-16, SA-17, PL-8, SA-15(3) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SA-15, PL-8, SA-15(3); H only: SA-16, SA-17 |
 | ISO 27001:2022 | A.5.8, A.8.25, A.8.26, A.8.27 |
 | SOC 2 TSC | CC5.2, CC8.1 |
 | FedRAMP VDR / VER | VDR-CSO-DFR |
@@ -33,8 +33,8 @@ SAST, SCA, secret, IaC, and container scans run in CI with blocking thresholds.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SA-11, RA-5, SI-7 |
-| Baseline | M/H |
+| NIST 800-53 Rev 5 | SA-11, RA-5, SI-7, SI-7(1), SI-7(2), SI-7(5), SI-7(7), SI-7(15) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SA-11, SI-7, SI-7(1), SI-7(7); H only: SI-7(2), SI-7(5), SI-7(15) |
 | ISO 27001:2022 | A.8.28, A.8.29 |
 | SOC 2 TSC | CC7.1, CC8.1 |
 | FedRAMP VDR / VER | VDR-CSO-DAC |
@@ -53,7 +53,7 @@ Dev, test, and production are separated, and access to source code is restricted
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | CM-5, AC-3, SC-2 |
-| Baseline | L/M/H (SC-2 M/H) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SC-2 |
 | ISO 27001:2022 | A.8.4, A.8.31 |
 | SOC 2 TSC | CC6.1, CC8.1 |
 | FedRAMP VDR / VER | — |
@@ -71,8 +71,8 @@ Contracts for outside developers carry security requirements, and their code goe
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | SA-4, SA-9, SA-11 |
-| Baseline | L/M/H (SA-11 M/H) |
+| NIST 800-53 Rev 5 | SA-4, SA-9, SA-11, SA-21 |
+| Baseline (NIST 800-53B) | L/M/H; M/H: SA-11; H only: SA-21 |
 | ISO 27001:2022 | A.8.30 |
 | SOC 2 TSC | CC9.2 |
 | FedRAMP VDR / VER | — |
@@ -81,3 +81,22 @@ Contracts for outside developers carry security requirements, and their code goe
 | Frequency | Per engagement |
 | Owner | AppSec |
 | Automation level | Partially automated |
+
+<a id="sdl-05"></a>
+
+## SDL-05 Input validation, error handling, and memory protection
+
+Applications validate input, return errors without leaking sensitive detail, use memory protections, and control mobile code.
+
+| Field | Value |
+|---|---|
+| NIST 800-53 Rev 5 | SI-10, SI-11, SI-16, SC-18 |
+| Baseline (NIST 800-53B) | M/H |
+| ISO 27001:2022 | A.8.26, A.8.28 |
+| SOC 2 TSC | CC7.1, CC8.1 |
+| FedRAMP VDR / VER | — |
+| Automation approach | SAST and DAST rules for injection and error leakage gate the pipeline; a WAF fronts public endpoints. |
+| Evidence | SAST and DAST results; WAF policy |
+| Frequency | Every build |
+| Owner | AppSec |
+| Automation level | Fully automated |

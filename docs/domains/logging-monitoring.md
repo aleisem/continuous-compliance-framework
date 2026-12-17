@@ -14,8 +14,8 @@ Defined event types are logged with required content on every boundary component
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | AU-2, AU-3, AU-9, AU-11, AU-12 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | AU-2, AU-3, AU-5, AU-9, AU-10, AU-11, AU-12, AU-3(1), AU-5(1), AU-5(2), AU-9(2), AU-9(3), AU-9(4), AU-12(1), AU-12(3) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AU-3(1), AU-9(4); H only: AU-10, AU-5(1), AU-5(2), AU-9(2), AU-9(3), AU-12(1), AU-12(3) |
 | ISO 27001:2022 | A.8.15 |
 | SOC 2 TSC | CC7.2 |
 | FedRAMP VDR / VER | — |
@@ -33,8 +33,8 @@ Logs are centralized, correlated, and reviewed, and alerts are triaged.
 
 | Field | Value |
 |---|---|
-| NIST 800-53 Rev 5 | AU-6, SI-4 |
-| Baseline | L/M/H |
+| NIST 800-53 Rev 5 | AU-6, AU-7, SI-4, AU-6(1), AU-6(3), AU-6(5), AU-6(6), AU-7(1), SI-4(2), SI-4(4), SI-4(5), SI-4(10), SI-4(12), SI-4(14), SI-4(20), SI-4(22) |
+| Baseline (NIST 800-53B) | L/M/H; M/H: AU-7, AU-6(1), AU-6(3), AU-7(1), SI-4(2), SI-4(4), SI-4(5); H only: AU-6(5), AU-6(6), SI-4(10), SI-4(12), SI-4(14), SI-4(20), SI-4(22) |
 | ISO 27001:2022 | A.8.16 |
 | SOC 2 TSC | CC7.2, CC7.3 |
 | FedRAMP VDR / VER | — |
@@ -53,7 +53,7 @@ Systems sync to an authoritative time source.
 | Field | Value |
 |---|---|
 | NIST 800-53 Rev 5 | AU-8 |
-| Baseline | L/M/H |
+| Baseline (NIST 800-53B) | L/M/H |
 | ISO 27001:2022 | A.8.17 |
 | SOC 2 TSC | CC7.2 |
 | FedRAMP VDR / VER | — |
