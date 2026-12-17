@@ -88,7 +88,7 @@ Full domain page: [Vulnerability Management](docs/domains/vulnerability-manageme
 | [`data/vdr-ver-rules.csv`](data/vdr-ver-rules.csv) / [`data/vdr-ver-rules.json`](data/vdr-ver-rules.json) | All 41 FedRAMP VDR and VER rules |
 | [`dist/unified-control-framework.xlsx`](dist/unified-control-framework.xlsx) | Sanitized workbook rebuilt from `data/` (Control map, VDR & VER rules, About) |
 | [`docs/`](docs/) | Methodology, crosswalks, and per-domain pages |
-| `scripts/extract.py` | One-time import from the private source workbook into `data/` |
+| `scripts/extract.py` | One-time import into `data/`. The framework is maintained in a working spreadsheet that also holds personal notes, so that file isn't published. Everything that makes up the framework is here: the data in `data/`, and `dist/unified-control-framework.xlsx`, a complete workbook rebuilt from that data. |
 | `scripts/validate.py` | Coverage and integrity checks (exit non-zero on failure) |
 | `scripts/build.py` | Regenerate `docs/` and `dist/` from `data/` |
 
